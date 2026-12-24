@@ -142,3 +142,16 @@ def test_service_requires_both_collaborators(detector, translator):
         TranslationService(None, translator)
     with pytest.raises(ValueError):
         TranslationService(detector, None)
+
+
+def test_each_sentence_is_translated_separately(service, translator):
+    translator.output = "X."
+    result = service.translate(
+        "Hello there. How are you? I am fine.", target="ur", source="en"
+    )
+    assert [call[0] for call in translator.calls] == [
+        "Hello there.",
+        "How are you?",
+        "I am fine.",
+    ]
+    assert result.translated_text == "X. X. X."

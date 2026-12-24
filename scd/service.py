@@ -22,7 +22,7 @@ from scd.errors import (
     UnsupportedLanguageError,
 )
 from scd.languages import AUTO, Language, ensure_different, get_language, is_supported
-from scd.validation import clean_text
+from scd.validation import clean_text, split_sentences
 
 LOGGER = logging.getLogger(__name__)
 
@@ -102,20 +102,14 @@ class TranslationService:
 
         ensure_different(source_lang, target_lang)
 
-        try:
-            translated = self.translator.translate(cleaned, source_lang, target_lang)
-        except TranslationToolError:
-            raise
-        except Exception as exc:
-            LOGGER.exception("Unexpected translator failure")
-            raise ModelError("Translation failed. Please try again.") from exc
-
-        if not isinstance(translated, str) or not translated.strip():
-            raise ModelError("The translation model returned an empty result.")
+        translated = " ".join(
+            self._translate_sentence(sentence, source_lang, target_lang)
+            for sentence in split_sentences(cleaned)
+        )
 
         result = TranslationResult(
             original_text=cleaned,
-            translated_text=translated.strip(),
+            translated_text=translated,
             source=source_lang,
             target=target_lang,
             detected=detected,
@@ -125,6 +119,21 @@ class TranslationService:
         assert result.target.code == target_lang.code
         assert result.detected == (confidence is not None)
         return result
+
+    def _translate_sentence(
+        self, sentence: str, source: Language, target: Language
+    ) -> str:
+        try:
+            translated = self.translator.translate(sentence, source, target)
+        except TranslationToolError:
+            raise
+        except Exception as exc:
+            LOGGER.exception("Unexpected translator failure")
+            raise ModelError("Translation failed. Please try again.") from exc
+
+        if not isinstance(translated, str) or not translated.strip():
+            raise ModelError("The translation model returned an empty result.")
+        return translated.strip()
 
     def _detect(self, cleaned: str) -> DetectionResult:
         try:

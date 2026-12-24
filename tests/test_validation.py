@@ -1,7 +1,7 @@
 import pytest
 
 from scd.errors import EmptyTextError, InvalidInputError, TextTooLongError
-from scd.validation import MAX_CHARS, clean_text
+from scd.validation import MAX_CHARS, clean_text, split_sentences
 
 
 def test_valid_text_is_returned_unchanged():
@@ -62,3 +62,17 @@ def test_limit_is_measured_after_cleaning():
 def test_bad_limit_is_a_programming_error(bad_limit):
     with pytest.raises(ValueError):
         clean_text("hello", max_chars=bad_limit)
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("Hello", ["Hello"]),
+        ("Hi there. Bye!", ["Hi there.", "Bye!"]),
+        ("It costs 3.5 dollars.", ["It costs 3.5 dollars."]),
+        ("今日は晴れです。明日は雨です。", ["今日は晴れです。", "明日は雨です。"]),
+        ("آپ کیسے ہیں؟ میں ٹھیک ہوں۔", ["آپ کیسے ہیں؟", "میں ٹھیک ہوں۔"]),
+    ],
+)
+def test_split_sentences(text, expected):
+    assert split_sentences(text) == expected

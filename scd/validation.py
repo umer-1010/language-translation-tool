@@ -5,11 +5,17 @@ loading any model and reused by every caller (the web UI today, a command-line
 tool or an API tomorrow).
 """
 
+import re
 import unicodedata
+from typing import List
 
 from scd.errors import EmptyTextError, InvalidInputError, TextTooLongError
 
 MAX_CHARS = 1000
+
+# Split after sentence punctuation: Latin and Arabic marks need a following
+# space (so "3.5" stays whole); Chinese and Japanese marks do not.
+_SENTENCE_BREAK = re.compile(r"(?<=[.!?\u06d4\u061f\u0964]) +|(?<=[\u3002\uff01\uff1f]) *")
 
 
 def clean_text(text: str, max_chars: int = MAX_CHARS) -> str:
@@ -61,3 +67,14 @@ def clean_text(text: str, max_chars: int = MAX_CHARS) -> str:
 
     assert 1 <= len(result) <= max_chars
     return result
+
+
+def split_sentences(text: str) -> List[str]:
+    """Split cleaned text into sentences.
+
+    Precondition: ``text`` is the non-empty result of ``clean_text``.
+    Postcondition: returns a non-empty list of non-empty sentences in their
+    original order; no visible character is lost.
+    """
+    parts = [part.strip() for part in _SENTENCE_BREAK.split(text) if part.strip()]
+    return parts or [text]
