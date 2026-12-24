@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Translation Tool</title>
+  <script type="module" crossorigin src="https://cdn.jsdelivr.net/npm/@gradio/lite@5.45.0/dist/lite.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gradio/lite@5.45.0/dist/lite.css">
+</head>
+<body>
+<gradio-lite>
+<gradio-requirements>
+transformers_js_py
+</gradio-requirements>
+<gradio-file name="app.py" url="./web_app.py" entrypoint></gradio-file>
+<gradio-file name="scd/__init__.py" url="./scd/__init__.py"></gradio-file>
+<gradio-file name="scd/errors.py" url="./scd/errors.py"></gradio-file>
+<gradio-file name="scd/languages.py" url="./scd/languages.py"></gradio-file>
+<gradio-file name="scd/validation.py" url="./scd/validation.py"></gradio-file>
+<gradio-file name="scd/backends.py" url="./scd/backends.py"></gradio-file>
+<gradio-file name="scd/browser_backends.py" url="./scd/browser_backends.py"></gradio-file>
+<gradio-file name="scd/service.py" url="./scd/service.py"></gradio-file>
+<gradio-file name="scd/presenter.py" url="./scd/presenter.py"></gradio-file>
+</gradio-lite>
+</body>
+</html>
