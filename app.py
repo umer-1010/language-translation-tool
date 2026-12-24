@@ -1,58 +1,26 @@
-"""Gradio user interface for the Language Translation Tool.
+"""Streamlit user interface. All decisions are made in the scd package."""
 
-This file only builds widgets and forwards events. All decisions live in the
-``scd`` package.
-"""
+import streamlit as st
 
-import logging
+from scd.rules import LANGUAGES, MAX_CHARS, TranslationError
+from scd.service import AUTO, translate_text
 
-import gradio as gr
+st.set_page_config(page_title="Language Translation Tool", layout="wide")
+st.title("Language Translation Tool")
+st.write("Detects the language of your text and translates it in your browser.")
+st.info("The first use of a language direction downloads about 150 MB.")
 
-from scd.backends import HFLanguageDetector, HFTranslator
-from scd.languages import language_names
-from scd.presenter import AUTO_LABEL, translate_for_ui
-from scd.service import TranslationService
-from scd.validation import MAX_CHARS
+names = list(LANGUAGES)
+left, right = st.columns(2)
+source = left.selectbox("From", [AUTO] + names)
+target = right.selectbox("To", names, index=names.index("Urdu"))
+text = st.text_area(f"Text (up to {MAX_CHARS} characters)", height=160)
 
-logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-
-service = TranslationService(HFLanguageDetector(), HFTranslator())
-
-
-def handle_translate(text, source_label, target_label):
-    response = translate_for_ui(service, text, source_label, target_label)
-    return response.translation, response.status
-
-
-with gr.Blocks(title="Language Translation Tool") as demo:
-    gr.Markdown(
-        "# Language Translation Tool\n"
-        "Detects the language of your text, then translates it with Hugging Face models."
-    )
-    with gr.Row():
-        source = gr.Dropdown(
-            [AUTO_LABEL, *language_names()], value=AUTO_LABEL, label="From"
-        )
-        target = gr.Dropdown(language_names(), value="Urdu", label="To")
-    with gr.Row():
-        text = gr.Textbox(
-            label=f"Text (up to {MAX_CHARS} characters)",
-            lines=6,
-            placeholder="Type or paste text here",
-        )
-        translation = gr.Textbox(label="Translation", lines=6, interactive=False)
-    button = gr.Button("Translate", variant="primary")
-    status = gr.Textbox(label="Status", interactive=False)
-    gr.Examples(
-        examples=[
-            ["Good morning, how are you today?", AUTO_LABEL, "Urdu"],
-            ["Wo ist der nächste Bahnhof?", AUTO_LABEL, "English"],
-            ["The library is open from nine to five.", "English", "Arabic"],
-        ],
-        inputs=[text, source, target],
-    )
-    button.click(handle_translate, [text, source, target], [translation, status])
-
-
-if __name__ == "__main__":
-    demo.launch()
+if st.button("Translate", type="primary"):
+    try:
+        with st.spinner("Working..."):
+            translation, message = await translate_text(text, source, target)
+        st.text_area("Translation", translation, height=160)
+        st.success(message)
+    except TranslationError as error:
+        st.warning(str(error))

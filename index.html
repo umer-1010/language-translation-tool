@@ -13,17 +13,13 @@
     mount(
       {
         requirements: ["transformers_js_py"],
-        entrypoint: "web_app.py",
+        entrypoint: "app.py",
         files: {
-          "web_app.py": { url: "./web_app.py" },
+          "app.py": { url: "./app.py" },
           "scd/__init__.py": { url: "./scd/__init__.py" },
-          "scd/errors.py": { url: "./scd/errors.py" },
-          "scd/languages.py": { url: "./scd/languages.py" },
-          "scd/validation.py": { url: "./scd/validation.py" },
-          "scd/backends.py": { url: "./scd/backends.py" },
-          "scd/browser_backends.py": { url: "./scd/browser_backends.py" },
+          "scd/rules.py": { url: "./scd/rules.py" },
+          "scd/models.py": { url: "./scd/models.py" },
           "scd/service.py": { url: "./scd/service.py" },
-          "scd/presenter.py": { url: "./scd/presenter.py" },
         },
       },
       document.getElementById("root"),

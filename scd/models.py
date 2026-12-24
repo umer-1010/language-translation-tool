@@ -1,0 +1,100 @@
+"""Pre-built Hugging Face models, run in the browser with Transformers.js."""
+
+from scd.rules import LANGUAGES, TranslationError
+
+DETECTOR = "onnx-community/language_detection-ONNX"
+TRANSFORMERS_JS = "3.8.1"
+OPUS = "Xenova/opus-mt-"
+ARABIC_LABELS = {
+    f"{code}_Arab"
+    for code in ("acm", "acq", "aeb", "ajp", "apc", "arb", "ars", "ary", "arz")
+}
+
+# Directions that do not follow the usual model name: (model, text prefix)
+SPECIAL_TO_ENGLISH = {
+    "ur": "client-onnx-hub/opus-mt-inc-en",
+    "pt": OPUS + "ROMANCE-en",
+}
+SPECIAL_FROM_ENGLISH = {
+    "ur": ("client-onnx-hub/opus-mt-en-inc", ">>urd<< "),
+    "pt": (OPUS + "en-ROMANCE", ">>pt<< "),
+    "tr": (OPUS + "en-mul", ">>tur<< "),
+}
+NO_ONLINE_TARGET = {"ja"}
+
+_loaded = {}
+
+
+async def load_model(task, model_id):
+    """Download a small (8-bit) model. Works only in a web browser."""
+    from transformers_js_py import import_transformers_js
+
+    transformers = await import_transformers_js(TRANSFORMERS_JS)
+    return await transformers.pipeline(task, model_id, {"dtype": "q8"})
+
+
+async def run_model(task, model_id, text, options):
+    """Load a model once, run it and turn any failure into TranslationError."""
+    try:
+        if model_id not in _loaded:
+            _loaded[model_id] = await load_model(task, model_id)
+        return await _loaded[model_id](text, options)
+    except Exception as error:
+        raise TranslationError(
+            "The model failed. Check your internet connection and try again."
+        ) from error
+
+
+def language_of(label):
+    """Return the language name for a detector label, else the label itself."""
+    if label in ARABIC_LABELS:
+        return "Arabic"
+    for name, (_, detector_label) in LANGUAGES.items():
+        if label == detector_label:
+            return name
+    return label
+
+
+async def detect_language(text):
+    """Classify text. Post: returns (language name or label, confidence)."""
+    predictions = await run_model(
+        "text-classification", DETECTOR, text, {"top_k": 5}
+    )
+    scores = {}
+    for item in predictions:
+        name = language_of(item["label"])
+        scores[name] = scores.get(name, 0) + item["score"]
+    best = max(scores, key=scores.get)
+    return best, min(scores[best], 1.0)
+
+
+def model_steps(source, target):
+    """Pre: two different supported names.
+    Post: one or two (model, prefix) steps; other pairs go through English.
+    """
+    source_code, target_code = LANGUAGES[source][0], LANGUAGES[target][0]
+    if target_code in NO_ONLINE_TARGET:
+        raise TranslationError(f"Translation into {target} is not available yet.")
+    steps = []
+    if source_code != "en":
+        model = SPECIAL_TO_ENGLISH.get(source_code, f"{OPUS}{source_code}-en")
+        steps.append((model, ""))
+    if target_code != "en":
+        default = (f"{OPUS}en-{target_code}", "")
+        steps.append(SPECIAL_FROM_ENGLISH.get(target_code, default))
+    return steps
+
+
+async def translate_sentence(sentence, steps):
+    """Run one sentence through every step. Post: a non-empty translation."""
+    for model_id, prefix in steps:
+        output = await run_model(
+            "translation",
+            model_id,
+            prefix + sentence,
+            {"max_new_tokens": 512, "num_beams": 4},
+        )
+        sentence = output[0]["translation_text"].strip()
+        if not sentence:
+            raise TranslationError("The model returned an empty translation.")
+    return sentence
