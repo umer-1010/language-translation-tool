@@ -23,8 +23,9 @@ def clean_text(text: str, max_chars: int = MAX_CHARS) -> str:
           has runs of whitespace collapsed to one space, and has no leading
           or trailing whitespace.
         * ``1 <= len(result) <= max_chars``.
+        * The result contains at least one letter.
     Raises:
-        * ``InvalidInputError`` when ``text`` is not a string.
+        * ``InvalidInputError`` when ``text`` is not a string or has no letters.
         * ``EmptyTextError`` when nothing is left after cleaning.
         * ``TextTooLongError`` when the cleaned text exceeds ``max_chars``.
     """
@@ -48,6 +49,10 @@ def clean_text(text: str, max_chars: int = MAX_CHARS) -> str:
 
     if not result:
         raise EmptyTextError("Please enter some text to translate.")
+    if not any(ch.isalpha() for ch in result):
+        raise InvalidInputError(
+            "The text has no letters, so there is nothing to translate."
+        )
     if len(result) > max_chars:
         raise TextTooLongError(
             f"The text has {len(result)} characters; the limit is {max_chars}. "

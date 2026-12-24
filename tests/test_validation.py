@@ -37,6 +37,12 @@ def test_non_string_input_is_rejected(value):
         clean_text(value)
 
 
+@pytest.mark.parametrize("text", ["12345 67890", "!!! ???", "3.14 + 2 = 5.14"])
+def test_text_without_letters_is_rejected(text):
+    with pytest.raises(InvalidInputError):
+        clean_text(text)
+
+
 def test_text_at_the_limit_is_accepted():
     assert len(clean_text("a" * MAX_CHARS)) == MAX_CHARS
 
