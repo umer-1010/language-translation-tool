@@ -3,9 +3,8 @@ title: Language Translation Tool
 emoji: 🌐
 colorFrom: blue
 colorTo: indigo
-sdk: gradio
-sdk_version: 6.34.0
-app_file: app.py
+sdk: static
+app_file: index.html
 pinned: false
 ---
 
@@ -25,7 +24,10 @@ Development (SE321L), Option B.
 ## Structure
 
 ```
-app.py              Gradio interface (no decisions here)
+app.py              Gradio interface for a normal Python server
+web_app.py          Gradio interface for the browser build (Gradio-Lite)
+index.html          loads the browser build on a static Space
+scd/browser_backends.py  the same models through Transformers.js
 scd/presenter.py    turns results and errors into messages
 scd/service.py      detection then translation
 scd/validation.py   input rules and sentence splitting
@@ -34,6 +36,13 @@ scd/errors.py       exception hierarchy
 scd/backends.py     Hugging Face model adapters
 tests/              PyTest suite using fake models
 ```
+
+## Online version
+
+The Space is static: Gradio-Lite runs Python in the visitor's browser and
+Transformers.js runs quantised copies of the two models there. The first
+translation downloads about 1.2 GB. Translations can differ slightly from the
+full-size models used when running locally.
 
 ## Run locally
 
