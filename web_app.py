@@ -1,6 +1,6 @@
-"""Gradio interface for the browser build (Gradio-Lite on a static host)."""
+"""Streamlit interface for the browser build (stlite on a static host)."""
 
-import gradio as gr
+import streamlit as st
 
 from scd.browser_backends import BrowserLanguageDetector, BrowserTranslator
 from scd.languages import language_names
@@ -8,36 +8,40 @@ from scd.presenter import AUTO_LABEL, translate_for_ui_async
 from scd.service import TranslationService
 from scd.validation import MAX_CHARS
 
-service = TranslationService(BrowserLanguageDetector(), BrowserTranslator())
+
+@st.cache_resource
+def get_service():
+    """Create the service once so the models are not loaded on every rerun."""
+    return TranslationService(BrowserLanguageDetector(), BrowserTranslator())
 
 
-async def handle_translate(text, source_label, target_label):
-    response = await translate_for_ui_async(service, text, source_label, target_label)
-    return response.translation, response.status
+st.set_page_config(page_title="Language Translation Tool", layout="wide")
+st.title("Language Translation Tool")
+st.write(
+    "Detects the language of your text, then translates it with Hugging Face "
+    "models that run inside your browser."
+)
+st.info(
+    "The first translation downloads about 1.2 GB and can take several minutes. "
+    "Later requests are much faster."
+)
 
+left, right = st.columns(2)
+source = left.selectbox("From", [AUTO_LABEL, *language_names()])
+target = right.selectbox("To", language_names(), index=language_names().index("Urdu"))
+text = st.text_area(
+    f"Text (up to {MAX_CHARS} characters)",
+    height=160,
+    placeholder="Type or paste text here",
+)
 
-with gr.Blocks(title="Language Translation Tool") as demo:
-    gr.Markdown(
-        "# Language Translation Tool\n"
-        "Detects the language of your text, then translates it with Hugging Face "
-        "models that run inside your browser.\n\n"
-        "**The first translation downloads about 1.2 GB and can take several "
-        "minutes.** Later requests are much faster."
-    )
-    with gr.Row():
-        source = gr.Dropdown(
-            [AUTO_LABEL, *language_names()], value=AUTO_LABEL, label="From"
-        )
-        target = gr.Dropdown(language_names(), value="Urdu", label="To")
-    with gr.Row():
-        text = gr.Textbox(
-            label=f"Text (up to {MAX_CHARS} characters)",
-            lines=6,
-            placeholder="Type or paste text here",
-        )
-        translation = gr.Textbox(label="Translation", lines=6, interactive=False)
-    button = gr.Button("Translate", variant="primary")
-    status = gr.Textbox(label="Status", interactive=False)
-    button.click(handle_translate, [text, source, target], [translation, status])
-
-demo.launch()
+if st.button("Translate", type="primary"):
+    with st.spinner("Working. The first request downloads the models..."):
+        response = await translate_for_ui_async(get_service(), text, source, target)
+    if response.ok:
+        st.subheader("Translation")
+        st.text_area("Translation", response.translation, height=160,
+                     label_visibility="collapsed")
+        st.success(response.status)
+    else:
+        st.warning(response.status)

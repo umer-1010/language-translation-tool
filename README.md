@@ -25,7 +25,7 @@ Development (SE321L), Option B.
 
 ```
 app.py              Gradio interface for a normal Python server
-web_app.py          Gradio interface for the browser build (Gradio-Lite)
+web_app.py          Streamlit interface for the browser build (stlite)
 index.html          loads the browser build on a static Space
 scd/browser_backends.py  the same models through Transformers.js
 scd/presenter.py    turns results and errors into messages
@@ -39,7 +39,7 @@ tests/              PyTest suite using fake models
 
 ## Online version
 
-The Space is static: Gradio-Lite runs Python in the visitor's browser and
+The Space is static: stlite runs Streamlit and Python in the visitor's browser and
 Transformers.js runs quantised copies of the two models there. The first
 translation downloads about 1.2 GB. Translations can differ slightly from the
 full-size models used when running locally.
