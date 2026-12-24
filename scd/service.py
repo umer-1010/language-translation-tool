@@ -11,8 +11,9 @@ Class invariants:
 """
 
 import logging
+from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import Optional
+from typing import Iterator, List, Optional, Tuple
 
 from scd.backends import LanguageDetector, Translator
 from scd.errors import (
@@ -43,6 +44,18 @@ class TranslationResult:
     target: Language
     detected: bool
     confidence: Optional[float]
+
+
+@contextmanager
+def _model_errors(message: str) -> Iterator[None]:
+    """Turn any unexpected model exception into ``ModelError(message)``."""
+    try:
+        yield
+    except TranslationToolError:
+        raise
+    except Exception as exc:
+        LOGGER.exception(message)
+        raise ModelError(message) from exc
 
 
 class TranslationService:
@@ -89,61 +102,98 @@ class TranslationService:
         Raises: any ``TranslationToolError`` subclass; unexpected errors from the
         models are converted into ``ModelError``.
         """
-        cleaned = clean_text(text)
-        target_lang = get_language(target)
+        cleaned, target_lang = self._prepare(text, target)
+        detection = self._detect(cleaned) if self._is_auto(source) else None
+        source_lang = self._resolve_source(source, detection, target_lang)
 
-        detected = False
-        confidence: Optional[float] = None
-        if isinstance(source, str) and source.strip().lower() == AUTO:
-            detection = self._detect(cleaned)
-            source_lang, confidence, detected = detection.language, detection.confidence, True
-        else:
-            source_lang = get_language(source)
-
-        ensure_different(source_lang, target_lang)
-
-        translated = " ".join(
+        parts = [
             self._translate_sentence(sentence, source_lang, target_lang)
             for sentence in split_sentences(cleaned)
-        )
+        ]
+        return self._build_result(cleaned, parts, source_lang, target_lang, detection)
 
+    async def translate_async(
+        self, text: str, target: str, source: str = AUTO
+    ) -> TranslationResult:
+        """Same contract as ``translate`` for models that must be awaited.
+
+        Precondition: ``detector`` and ``translator`` expose ``async`` methods.
+        Postcondition and errors: identical to ``translate``.
+        """
+        cleaned, target_lang = self._prepare(text, target)
+        detection = None
+        if self._is_auto(source):
+            with _model_errors("Language detection failed. Please try again."):
+                code, confidence = await self.detector.detect(cleaned)
+            detection = self._check_detection(code, confidence)
+        source_lang = self._resolve_source(source, detection, target_lang)
+
+        parts = []
+        for sentence in split_sentences(cleaned):
+            with _model_errors("Translation failed. Please try again."):
+                translated = await self.translator.translate(
+                    sentence, source_lang, target_lang
+                )
+            parts.append(self._check_translation(translated))
+        return self._build_result(cleaned, parts, source_lang, target_lang, detection)
+
+    @staticmethod
+    def _prepare(text: str, target: str) -> Tuple[str, Language]:
+        return clean_text(text), get_language(target)
+
+    @staticmethod
+    def _is_auto(source: str) -> bool:
+        return isinstance(source, str) and source.strip().lower() == AUTO
+
+    @staticmethod
+    def _resolve_source(
+        source: str, detection: Optional[DetectionResult], target: Language
+    ) -> Language:
+        language = detection.language if detection else get_language(source)
+        ensure_different(language, target)
+        return language
+
+    @staticmethod
+    def _build_result(
+        cleaned: str,
+        parts: List[str],
+        source: Language,
+        target: Language,
+        detection: Optional[DetectionResult],
+    ) -> TranslationResult:
         result = TranslationResult(
             original_text=cleaned,
-            translated_text=translated,
-            source=source_lang,
-            target=target_lang,
-            detected=detected,
-            confidence=confidence,
+            translated_text=" ".join(parts),
+            source=source,
+            target=target,
+            detected=detection is not None,
+            confidence=detection.confidence if detection else None,
         )
         assert result.translated_text
-        assert result.target.code == target_lang.code
-        assert result.detected == (confidence is not None)
+        assert result.target.code == target.code
+        assert result.detected == (result.confidence is not None)
         return result
 
     def _translate_sentence(
         self, sentence: str, source: Language, target: Language
     ) -> str:
-        try:
+        with _model_errors("Translation failed. Please try again."):
             translated = self.translator.translate(sentence, source, target)
-        except TranslationToolError:
-            raise
-        except Exception as exc:
-            LOGGER.exception("Unexpected translator failure")
-            raise ModelError("Translation failed. Please try again.") from exc
+        return self._check_translation(translated)
 
+    @staticmethod
+    def _check_translation(translated: str) -> str:
         if not isinstance(translated, str) or not translated.strip():
             raise ModelError("The translation model returned an empty result.")
         return translated.strip()
 
     def _detect(self, cleaned: str) -> DetectionResult:
-        try:
+        with _model_errors("Language detection failed. Please try again."):
             code, confidence = self.detector.detect(cleaned)
-        except TranslationToolError:
-            raise
-        except Exception as exc:
-            LOGGER.exception("Unexpected detector failure")
-            raise ModelError("Language detection failed. Please try again.") from exc
+        return self._check_detection(code, confidence)
 
+    @staticmethod
+    def _check_detection(code: str, confidence: float) -> DetectionResult:
         if confidence < MIN_DETECTION_CONFIDENCE:
             raise LanguageDetectionError(
                 "The language of the text could not be determined reliably. "
