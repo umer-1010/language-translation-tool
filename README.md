@@ -39,10 +39,17 @@ tests/              PyTest suite using fake models
 
 ## Online version
 
-The Space is static: stlite runs Streamlit and Python in the visitor's browser and
-Transformers.js runs quantised copies of the two models there. The first
-translation downloads about 1.2 GB. Translations can differ slightly from the
-full-size models used when running locally.
+The Space is static: stlite runs Streamlit and Python in the visitor's browser
+and Transformers.js runs small pre-built models there.
+
+| Technique | Online model | Size |
+|---|---|---|
+| Language detection | `onnx-community/language_detection-ONNX` | 26 MB |
+| Translation | OPUS-MT, one model per direction (`Xenova/opus-mt-*`, `client-onnx-hub/opus-mt-en-inc` and `inc-en` for Urdu) | 115 to 150 MB |
+
+Pairs without English are translated through English. Translation into Japanese
+is not available online because the small models are not good enough for it.
+The local Gradio app uses the larger NLLB model listed above.
 
 ## Run locally
 

@@ -22,8 +22,8 @@ st.write(
     "models that run inside your browser."
 )
 st.info(
-    "The first translation downloads about 1.2 GB and can take several minutes. "
-    "Later requests are much faster."
+    "The first translation in a new direction downloads a small model (about "
+    "150 MB). It is then reused, so later requests are much faster."
 )
 
 left, right = st.columns(2)
