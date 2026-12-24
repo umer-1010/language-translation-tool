@@ -139,6 +139,8 @@ class HFTranslator:
                     tokenizer = AutoTokenizer.from_pretrained(self._model_id)
                     model = AutoModelForSeq2SeqLM.from_pretrained(self._model_id)
                     model.eval()
+                    # max_new_tokens is the only length limit used in translate().
+                    model.generation_config.max_length = None
                     self._tokenizer, self._model = tokenizer, model
                 except Exception as exc:
                     LOGGER.exception("Could not load the translation model")
