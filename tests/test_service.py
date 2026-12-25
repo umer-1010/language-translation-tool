@@ -33,7 +33,7 @@ def fake(monkeypatch):
         return run
 
     monkeypatch.setattr(models, "load_model", load_model)
-    monkeypatch.setattr(models, "_loaded", {})
+    monkeypatch.setattr(models, "_loading", {})
     return state
 
 
@@ -42,21 +42,20 @@ def translate(text, source=AUTO, target="Urdu"):
 
 
 def test_detects_language_and_translates_each_sentence(fake):
-    translation, message = translate("Hi. Bye.")
+    translation, message = translate("Rain fell. Roads closed.")
     assert translation == "ہیلو ہیلو"
     assert "Detected language: English (98%)" in message
-    assert fake["inputs"] == [">>urd<< Hi.", ">>urd<< Bye."]
-    assert "Checked with verified data" in message
+    assert fake["inputs"] == [">>urd<< Rain fell.", ">>urd<< Roads closed."]
 
 
 def test_chosen_language_skips_the_detector(fake):
-    translate("Hello", source="English")
+    translate("Rain fell.", source="English")
     assert models.DETECTOR not in fake["loads"]
 
 
 def test_each_model_is_loaded_only_once(fake):
-    translate("Hello. Bye.")
-    translate("Hello")
+    translate("Rain fell. Roads closed.")
+    translate("Rain fell.")
     assert len(fake["loads"]) == len(set(fake["loads"])) == 2
 
 
@@ -66,7 +65,7 @@ def test_each_model_is_loaded_only_once(fake):
         ("", AUTO, "Urdu"),
         ("Hello", "English", "English"),
         ("Hello", "Elvish", "Urdu"),
-        ("Hello", "English", "Japanese"),
+        ("Rain fell.", "English", "Japanese"),
     ],
 )
 def test_bad_request_downloads_no_model(fake, text, source, target):
@@ -102,7 +101,7 @@ def test_arabic_dialect_scores_are_added(fake):
 def test_model_failure_is_reported(fake, problem):
     fake.update(problem)
     with pytest.raises(TranslationError):
-        translate("See you", source="English")
+        translate("Rain fell.", source="English")
 
 
 def test_other_pairs_go_through_english():
@@ -120,23 +119,49 @@ def test_every_pair_has_a_route_except_into_japanese():
                 assert 1 <= len(models.model_steps(source, target)) <= 2
 
 
-def test_verified_sentence_needs_no_translation_model(fake):
-    translation, _ = translate("good morning", source="English")
+def test_phrasebook_answers_without_any_model(fake):
+    translation, message = translate("good morning", source="English")
     assert translation == "صبح بخیر۔"
+    assert "phrasebook" in message
     assert fake["loads"] == []
 
 
+def test_basic_sentences_auto_detect_without_the_detector(fake):
+    translation, message = translate("¿Cómo estás?", target="English")
+    assert translation == "How are you?"
+    assert "Spanish to English" in message
+    assert fake["loads"] == []
+
+
+def test_phrasebook_offers_japanese_without_a_model(fake):
+    translation, _ = translate("Thank you. Goodbye.", "English", "Japanese")
+    assert translation == "ありがとうございます。さようなら。"
+    assert fake["loads"] == []
+
+
+def test_basic_text_already_in_the_target_language(fake):
+    with pytest.raises(TranslationError, match="already in English"):
+        translate("How are you?", target="English")
+    assert fake["loads"] == []
+
+
+def test_only_unknown_sentences_reach_the_model(fake):
+    translation, _ = translate("Hello. Rain fell.", source="English")
+    assert translation == "ہیلو۔ ہیلو"
+    assert fake["inputs"] == [">>urd<< Rain fell."]
+
+
 def test_name_is_protected_and_restored(fake):
-    fake["translation"] = "میرا نام X1 ہے"
-    translation, _ = translate("my name is abdullah", source="English")
-    assert translation == "میرا نام عبداللہ ہے"
-    assert fake["inputs"] == [">>urd<< My name is X1."]
+    fake["translation"] = "کل X1 آیا"
+    translation, _ = translate("abdullah came yesterday", source="English")
+    assert translation == "کل عبداللہ آیا"
+    assert fake["inputs"] == [">>urd<< X1 came yesterday."]
 
 
 def test_plain_output_is_used_when_the_name_is_lost(fake):
-    translation, _ = translate("my name is abdullah", source="English")
+    translation, _ = translate("abdullah came yesterday", source="English")
     assert translation == "ہیلو"
-    assert fake["inputs"][-1] == ">>urd<< My name is abdullah."
+    assert fake["inputs"][-1] == ">>urd<< Abdullah came yesterday."
 
 
 def test_checks_can_be_turned_off(fake):
@@ -146,8 +171,34 @@ def test_checks_can_be_turned_off(fake):
 
 def test_unclear_short_english_is_accepted(fake):
     fake["predictions"] = [{"label": "afr_Latn", "score": 0.18}]
-    _, message = translate("my name is abdullah")
+    _, message = translate("my brother is here")
     assert "Detected language: English (common English words)" in message
+
+
+def test_requests_during_a_download_share_it(fake):
+    async def two_requests():
+        await asyncio.gather(
+            translate_text("Rain fell.", "English", "Urdu"),
+            translate_text("Roads closed.", "English", "Urdu"),
+        )
+
+    asyncio.run(two_requests())
+    assert len(fake["loads"]) == 1
+
+
+def test_failed_download_is_tried_again(monkeypatch):
+    attempts = []
+
+    async def load_model(task, model_id):
+        attempts.append(model_id)
+        raise OSError("connection lost")
+
+    monkeypatch.setattr(models, "load_model", load_model)
+    monkeypatch.setattr(models, "_loading", {})
+    for _ in range(2):
+        with pytest.raises(TranslationError):
+            translate("Rain fell.", source="English")
+    assert len(attempts) == 2
 
 
 def test_download_progress_is_reported(monkeypatch):
@@ -155,5 +206,5 @@ def test_download_progress_is_reported(monkeypatch):
     assert models.download_fraction() is None
     models.note_progress(SimpleNamespace(status="initiate"))
     models.note_progress(SimpleNamespace(
-        status="progress", file="a.onnx", loaded=25, total=100))
+        status="progress", name="m", file="a.onnx", loaded=25, total=100))
     assert models.download_fraction() == 0.25

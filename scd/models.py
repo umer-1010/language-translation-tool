@@ -1,5 +1,7 @@
 """Pre-built Hugging Face models, run in the browser with Transformers.js."""
 
+import asyncio
+
 from scd.rules import LANGUAGES, TranslationError
 
 DETECTOR = "onnx-community/language_detection-ONNX"
@@ -22,14 +24,14 @@ SPECIAL_FROM_ENGLISH = {
 }
 NO_ONLINE_TARGET = {"ja"}
 
-_loaded = {}
+_loading = {}  # model id to the task that loads it
 _downloads = {}
 
 
 def note_progress(info):
     """Remember how much of each model file has arrived."""
     if info.status == "progress" and info.file.endswith(".onnx") and info.total:
-        _downloads[info.file] = (info.loaded, info.total)
+        _downloads[info.name, info.file] = (info.loaded, info.total)
 
 
 def download_fraction():
@@ -44,17 +46,32 @@ async def load_model(task, model_id):
     from transformers_js_py import import_transformers_js
 
     transformers = await import_transformers_js(TRANSFORMERS_JS)
-    _downloads.clear()
     options = {"dtype": "q8", "progress_callback": create_proxy(note_progress)}
-    return await transformers.pipeline(task, model_id, options)
+    try:
+        return await transformers.pipeline(task, model_id, options)
+    finally:
+        for key in [key for key in _downloads if key[0] == model_id]:
+            del _downloads[key]
+
+
+async def get_model(task, model_id):
+    """Load each model once. A request made during a download waits for the
+    same download instead of starting another one.
+    """
+    if model_id not in _loading:
+        _loading[model_id] = asyncio.ensure_future(load_model(task, model_id))
+    try:
+        return await asyncio.shield(_loading[model_id])
+    except Exception:
+        _loading.pop(model_id, None)
+        raise
 
 
 async def run_model(task, model_id, text, options):
     """Load a model once, run it and turn any failure into TranslationError."""
     try:
-        if model_id not in _loaded:
-            _loaded[model_id] = await load_model(task, model_id)
-        return await _loaded[model_id](text, options)
+        model = await get_model(task, model_id)
+        return await model(text, options)
     except Exception as error:
         raise TranslationError(
             "The model failed. Check your internet connection and try again."

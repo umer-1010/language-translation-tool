@@ -1,18 +1,12 @@
 import pytest
 
 from scd.accuracy import (
-    find_phrase,
     for_detection,
     hide_names,
     restore_names,
     tidy,
 )
 from scd.rules import looks_english
-
-
-def test_verified_sentence_ignores_case_and_punctuation():
-    assert find_phrase("Good Morning!") == "صبح بخیر۔"
-    assert find_phrase("It is not a good morning.") is None
 
 
 @pytest.mark.parametrize("sentence, expected", [

@@ -1,52 +1,20 @@
-"""Verified data used to check and correct the small models."""
+"""Checks that help the small English to Urdu model with names."""
 
 import re
 
-# Add more names or sentences here to improve the results.
+from scd.phrasebook import ROWS
+
+# English spelling to Urdu spelling, taken from the phrasebook data.
 NAMES = {
-    "abdul hadi": "عبدالہادی",
-    "abdullah": "عبداللہ",
-    "adan": "عدن",
-    "aliyan": "علیان",
-    "atif": "عاطف",
-    "bilal": "بلال",
-    "dawood": "داؤد",
-    "haris": "حارث",
-    "iqbal": "اقبال",
-    "kamran": "کامران",
-    "khan": "خان",
-    "malik": "ملک",
-    "muhammad": "محمد",
-    "murad": "مراد",
-    "tahir": "طاہر",
-    "umer": "عمر",
-    "islamabad": "اسلام آباد",
-    "karachi": "کراچی",
-    "lahore": "لاہور",
-    "pakistan": "پاکستان",
-}
-PHRASES = {
-    "hello": "ہیلو۔",
-    "good morning": "صبح بخیر۔",
-    "good evening": "شام بخیر۔",
-    "good night": "شب بخیر۔",
-    "how are you": "آپ کیسے ہیں؟",
-    "see you tomorrow": "کل ملتے ہیں۔",
-    "what time is it": "کیا وقت ہوا ہے؟",
-    "i am learning urdu": "میں اردو سیکھ رہا ہوں۔",
-    "i do not understand": "مجھے سمجھ نہیں آئی۔",
-    "the library opens at nine in the morning": "لائبریری صبح نو بجے کھلتی ہے۔",
+    spelling.lower(): row["Urdu"][0]
+    for section, row in ROWS
+    if section in ("name", "city", "country")
+    for spelling in row["English"]
 }
 
 QUESTION_WORDS = ("What ", "Where ", "Who ", "How ", "Why ", "Is ", "Are ", "Do ", "Can ")
 NAME = "|".join(sorted(NAMES, key=len, reverse=True))
 NAME_RUN = re.compile(rf"\b(?:{NAME})\b(?: (?:{NAME})\b)*", re.IGNORECASE)
-
-
-def find_phrase(sentence):
-    """Post: the verified translation of exactly this sentence, or None."""
-    key = " ".join(re.sub(r"[.!?,]", " ", sentence).lower().split())
-    return PHRASES.get(key)
 
 
 def tidy(sentence):

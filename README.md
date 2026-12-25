@@ -26,23 +26,32 @@ Live app: https://huggingface.co/spaces/instnw/language-translation-tool
 ## Structure
 
 ```
-app.py          Streamlit interface
-scd/rules.py    input rules and supported languages
-scd/accuracy.py verified names and sentences (English to Urdu)
-scd/models.py   model choice, loading and running
-scd/service.py  detect, then translate
+app.py            Streamlit interface
+scd/rules.py      input rules and supported languages
+scd/phrases.txt   basic sentences, names and words in all languages
+scd/phrasebook.py answers basic sentences with no model
+scd/accuracy.py   name check for the English to Urdu model
+scd/models.py     model choice, loading and running
+scd/service.py    phrasebook first, then detect and translate
 tests/          PyTest with fake models
 index.html      runs the app in the browser (stlite)
 ```
 
-## Higher accuracy
+## Built-in phrasebook
 
-The small Urdu model often gets names and greetings wrong. With the
-"Higher accuracy" box ticked (English to Urdu), a sentence is first compared
-with a small set of verified sentences, and known names are protected while the
-model translates the rest. The sentence is also given a capital letter and an
-end mark, because the models read tidy English much better. If the model loses a protected name, the plain model
-output is used. Add names and sentences in `scd/accuracy.py`.
+A new visitor does not have to wait for a model to translate something basic.
+`scd/phrases.txt` holds greetings, everyday questions, names, animals, fruits
+and places in all 14 languages, plus patterns such as "My name is ..." and
+"Where is ...?". These are answered at once, in every direction, including into
+Japanese. Only other sentences download a model, and basic sentences keep
+working during that download.
+
+Small differences in typing are ignored: capitals, punctuation, accents,
+articles and common spellings (Mohammed, Muhammad). To add a sentence or a
+name, add a line to `scd/phrases.txt`.
+
+For English to Urdu, the name check also protects listed names inside longer
+sentences while the model translates the rest.
 
 ## Run
 
@@ -63,6 +72,7 @@ pytest -v
 
 * Input is limited to 1000 characters.
 * Pairs without English are translated through English.
-* No translation into Japanese: the small models are not good enough for it.
+* Into Japanese only the phrasebook works: the small models are not good enough.
 * Machine translation can be wrong, especially into Urdu.
-* Only names and sentences listed in `scd/accuracy.py` are guaranteed.
+* The phrasebook knows only what is listed in `scd/phrases.txt`; its
+  translations have not been checked by native speakers of every language.
