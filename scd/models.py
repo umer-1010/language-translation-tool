@@ -23,14 +23,30 @@ SPECIAL_FROM_ENGLISH = {
 NO_ONLINE_TARGET = {"ja"}
 
 _loaded = {}
+_downloads = {}
+
+
+def note_progress(info):
+    """Remember how much of each model file has arrived."""
+    if info.status == "progress" and info.file.endswith(".onnx") and info.total:
+        _downloads[info.file] = (info.loaded, info.total)
+
+
+def download_fraction():
+    """Post: a number from 0 to 1, or None if nothing is being loaded."""
+    total = sum(size for _, size in _downloads.values())
+    return sum(done for done, _ in _downloads.values()) / total if total else None
 
 
 async def load_model(task, model_id):
     """Download a small (8-bit) model. Works only in a web browser."""
+    from pyodide.ffi import create_proxy
     from transformers_js_py import import_transformers_js
 
     transformers = await import_transformers_js(TRANSFORMERS_JS)
-    return await transformers.pipeline(task, model_id, {"dtype": "q8"})
+    _downloads.clear()
+    options = {"dtype": "q8", "progress_callback": create_proxy(note_progress)}
+    return await transformers.pipeline(task, model_id, options)
 
 
 async def run_model(task, model_id, text, options):

@@ -1,4 +1,5 @@
 import asyncio
+from types import SimpleNamespace
 
 import pytest
 
@@ -41,10 +42,11 @@ def translate(text, source=AUTO, target="Urdu"):
 
 
 def test_detects_language_and_translates_each_sentence(fake):
-    translation, message = translate("Hello. Bye.")
+    translation, message = translate("Hi. Bye.")
     assert translation == "ہیلو ہیلو"
     assert "Detected language: English (98%)" in message
-    assert fake["inputs"] == [">>urd<< Hello.", ">>urd<< Bye."]
+    assert fake["inputs"] == [">>urd<< Hi.", ">>urd<< Bye."]
+    assert "Checked with verified data" in message
 
 
 def test_chosen_language_skips_the_detector(fake):
@@ -83,7 +85,7 @@ def test_bad_request_downloads_no_model(fake, text, source, target):
 def test_unclear_or_unsupported_language(fake, predictions):
     fake["predictions"] = predictions
     with pytest.raises(TranslationError):
-        translate("Hello")
+        translate("Bonjou zanmi")
 
 
 def test_arabic_dialect_scores_are_added(fake):
@@ -100,7 +102,7 @@ def test_arabic_dialect_scores_are_added(fake):
 def test_model_failure_is_reported(fake, problem):
     fake.update(problem)
     with pytest.raises(TranslationError):
-        translate("Hello", source="English")
+        translate("See you", source="English")
 
 
 def test_other_pairs_go_through_english():
@@ -116,3 +118,42 @@ def test_every_pair_has_a_route_except_into_japanese():
         for target in LANGUAGES:
             if source != target and target != "Japanese":
                 assert 1 <= len(models.model_steps(source, target)) <= 2
+
+
+def test_verified_sentence_needs_no_translation_model(fake):
+    translation, _ = translate("good morning", source="English")
+    assert translation == "صبح بخیر۔"
+    assert fake["loads"] == []
+
+
+def test_name_is_protected_and_restored(fake):
+    fake["translation"] = "میرا نام X1 ہے"
+    translation, _ = translate("my name is abdullah", source="English")
+    assert translation == "میرا نام عبداللہ ہے"
+    assert fake["inputs"] == [">>urd<< My name is X1."]
+
+
+def test_plain_output_is_used_when_the_name_is_lost(fake):
+    translation, _ = translate("my name is abdullah", source="English")
+    assert translation == "ہیلو"
+    assert fake["inputs"][-1] == ">>urd<< My name is abdullah."
+
+
+def test_checks_can_be_turned_off(fake):
+    asyncio.run(translate_text("good morning", "English", "Urdu", False))
+    assert fake["inputs"] == [">>urd<< good morning"]
+
+
+def test_unclear_short_english_is_accepted(fake):
+    fake["predictions"] = [{"label": "afr_Latn", "score": 0.18}]
+    _, message = translate("my name is abdullah")
+    assert "Detected language: English (common English words)" in message
+
+
+def test_download_progress_is_reported(monkeypatch):
+    monkeypatch.setattr(models, "_downloads", {})
+    assert models.download_fraction() is None
+    models.note_progress(SimpleNamespace(status="initiate"))
+    models.note_progress(SimpleNamespace(
+        status="progress", file="a.onnx", loaded=25, total=100))
+    assert models.download_fraction() == 0.25

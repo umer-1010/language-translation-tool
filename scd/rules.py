@@ -3,6 +3,10 @@
 import re
 
 MAX_CHARS = 1000
+ENGLISH_WORDS = {
+    "am", "are", "good", "hello", "how", "i", "is", "morning", "my", "name",
+    "night", "please", "thank", "the", "to", "what", "where", "you", "your",
+}
 
 # name: (short code, label used by the detector model)
 LANGUAGES = {
@@ -55,3 +59,9 @@ def split_sentences(text):
     """Pre: text is the result of clean_text. Post: a list of its sentences."""
     parts = re.split(r"(?<=[.!?۔؟।]) +|(?<=[。！？])", text)
     return [part for part in parts if part]
+
+
+def looks_english(text):
+    """Post: True if at least half of the words are very common English words."""
+    words = re.findall(r"[^\W\d_]+", text.lower())
+    return 2 * sum(word in ENGLISH_WORDS for word in words) >= len(words) > 0
