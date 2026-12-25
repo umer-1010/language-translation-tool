@@ -1,0 +1,242 @@
+I am a student.
+I am a teacher.
+I am a software engineer.
+I am a doctor.
+He is my brother.
+She is my sister.
+He is my friend.
+She is my teacher.
+This is my father.
+This is my mother.
+These are my books.
+That is my house.
+This is a pen.
+This is a book.
+This is a chair.
+This is a table.
+That is a car.
+That is a tree.
+It is a computer.
+It is a mobile phone.
+I have a book.
+I have a pen.
+I have two brothers.
+I have one sister.
+I have a car.
+I have a cat.
+He has a dog.
+She has a red bag.
+We have a class today.
+They have a big house.
+I like apples.
+I like mangoes.
+I like to read books.
+I like to play cricket.
+I love my family.
+I love my country.
+She likes music.
+He likes football.
+We like our university.
+I do not like tea.
+I eat an apple.
+I eat rice.
+I eat breakfast at eight.
+He eats bread.
+She drinks milk.
+I drink water.
+We drink tea.
+They eat fruit.
+The cat drinks milk.
+The dog is running.
+I am going to school.
+I am going to university.
+I am going home.
+I am going to the market.
+He is going to the office.
+She is going to the hospital.
+We are going to Lahore.
+They are playing in the park.
+The children are playing.
+I am reading a book.
+I am writing a letter.
+I am studying English.
+She is cooking food.
+He is driving a car.
+The boy is sleeping.
+The girl is singing.
+The birds are flying.
+It is raining.
+The sun is shining.
+I live in Lahore.
+I live in Pakistan.
+He lives in Karachi.
+She works in a bank.
+I work at a company.
+I study software engineering.
+I am in the fifth semester.
+My university is very big.
+My teacher is very kind.
+My father is a doctor.
+My mother is a teacher.
+My brother is a student.
+My sister is very smart.
+My house is small.
+My room is clean.
+My phone is new.
+My favourite colour is blue.
+My favourite fruit is mango.
+My favourite food is rice.
+My favourite game is cricket.
+The sky is blue.
+The grass is green.
+The sun is very hot.
+The water is cold.
+The tea is hot.
+The book is on the table.
+The cat is under the chair.
+The keys are in the bag.
+The school is near my house.
+The hospital is far from here.
+It is very cold today.
+It is very hot today.
+The weather is nice today.
+Today is Monday.
+Tomorrow is Friday.
+Yesterday was Sunday.
+Today is my birthday.
+I am very happy.
+I am sad.
+I am tired.
+I am busy.
+I am ready.
+I am late.
+I am sorry for being late.
+I am new here.
+I am learning German.
+I am not hungry.
+I do not know.
+I can speak English.
+I can speak Urdu.
+I cannot speak French.
+I can swim.
+He can drive a car.
+She can cook very well.
+We can help you.
+Can you help me?
+Can you speak slowly?
+Can you repeat that?
+Can I come in?
+Can I sit here?
+May I go outside?
+Could you open the door?
+Please open the window.
+Please close the door.
+Please sit down.
+Please stand up.
+Please come here.
+Please be quiet.
+Please listen to me.
+Please write your name.
+Please give me water.
+Please wait a minute.
+Open your book.
+Close your eyes.
+Read this page.
+Do your homework.
+Do not make noise.
+Do not be late.
+Come tomorrow morning.
+Let us start the class.
+What is your father's name?
+What do you do?
+What are you doing?
+What is your favourite colour?
+What is your favourite food?
+What do you like to eat?
+What did you eat today?
+What is the date today?
+What day is it today?
+What is the weather like?
+Where is the library?
+Where is the washroom?
+Where is your house?
+Where is my pen?
+Where are you going?
+Where do you study?
+Who is your teacher?
+Who is this man?
+Who is she?
+When is your exam?
+When will you come?
+Why are you late?
+Why are you sad?
+How is your family?
+How is your health?
+How was your day?
+How many brothers do you have?
+How far is the airport?
+How do I go to the station?
+Which class are you in?
+Which book do you want?
+Do you like mangoes?
+Do you have a pen?
+Do you have any questions?
+Are you a student?
+Are you hungry?
+Are you ready?
+Are you from Pakistan?
+Is this your bag?
+Is he your brother?
+Did you finish your work?
+Have you eaten lunch?
+I want a glass of water.
+I want to learn programming.
+I want to go home.
+I want to become an engineer.
+I want to sleep.
+I need a doctor.
+I need your help.
+I need more time.
+I have a headache.
+I have a fever.
+I am not feeling well.
+Call the police.
+Call an ambulance.
+I lost my phone.
+I lost my way.
+How much is the ticket?
+The food is very tasty.
+This is very expensive.
+This is very cheap.
+I will see you tomorrow.
+I will call you later.
+I will come in the evening.
+We will meet on Monday.
+I went to the market yesterday.
+I visited my grandmother.
+He bought a new car.
+She wrote a beautiful poem.
+We watched a movie last night.
+They won the match.
+The train is late.
+The shop is closed.
+The office is open.
+The class starts at nine.
+The exam is next week.
+I passed the exam.
+The project is complete.
+The computer is not working.
+The internet is very slow.
+Send me an email.
+Save the file.
+Thank you for your help.
+Thank you for your time.
+Nice to see you again.
+Have a safe journey.
+Get well soon.
+Best of luck for your exam.
+Welcome to our university.
+God bless you.
+Take care of yourself.
+I am proud of you.
+Well done.

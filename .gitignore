@@ -10,3 +10,7 @@ venv/
 .gradio/
 flagged/
 .DS_Store
+training/answers.json
+node_modules/
+package.json
+package-lock.json

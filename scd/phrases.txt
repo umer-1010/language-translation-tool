@@ -136,3 +136,247 @@ Where is {}?|{} کہاں ہے؟|{} कहाँ है?|أين {}؟|Wo ist {}?|O
 [say city]
 I live in {}.|میں {} میں رہتا ہوں۔/میں {} میں رہتی ہوں|मैं {} में रहता हूँ।/मैं {} में रहती हूँ|أسكن في {}./أعيش في {}|Ich wohne in {}./ich lebe in {}|J'habite à {}.|Vivo en {}.|Vivo a {}./abito a {}|Eu moro em {}./moro em {}|Ik woon in {}.|Я живу в городе {}./я живу в {}|{} şehrinde yaşıyorum.|我住在{}。|{}に住んでいます。
 I am from {}./I'm from {}|میں {} سے ہوں۔|मैं {} से हूँ।|أنا من {}.|Ich komme aus {}.|Je viens de {}.|Soy de {}.|Sono di {}./vengo da {}|Eu sou de {}./sou de {}|Ik kom uit {}.|Я из города {}./я из {}|Memleketim {}.|我来自{}。|{}出身です。
+# Short sentences checked by hand, English and Urdu only.
+[sentence]
+I am a student.|میں ایک طالب علم ہوں۔
+I am a teacher.|میں ایک استاد ہوں۔
+I am a software engineer.|میں ایک سافٹ ویئر انجینئر ہوں۔
+I am a doctor.|میں ایک ڈاکٹر ہوں۔
+He is my brother.|وہ میرا بھائی ہے۔
+She is my sister.|وہ میری بہن ہے۔
+He is my friend.|وہ میرا دوست ہے۔
+She is my teacher.|وہ میری استاد ہیں۔
+This is my father.|یہ میرے والد ہیں۔
+This is my mother.|یہ میری والدہ ہیں۔
+These are my books.|یہ میری کتابیں ہیں۔
+That is my house.|یہ میرا گھر ہے۔
+This is a pen.|یہ ایک قلم ہے۔
+This is a book.|یہ ایک کتاب ہے۔
+This is a chair.|یہ ایک کرسی ہے۔
+This is a table.|یہ ایک میز ہے۔
+That is a car.|یہ ایک گاڑی ہے۔
+That is a tree.|یہ ایک درخت ہے۔
+It is a computer.|یہ ایک کمپیوٹر ہے۔
+It is a mobile phone.|یہ ایک موبائل فون ہے۔
+I have a book.|میرے پاس ایک کتاب ہے۔
+I have a pen.|میرے پاس ایک قلم ہے۔
+I have two brothers.|میرے پاس دو بھائی ہیں۔
+I have one sister.|میری ایک بہن ہے۔
+I have a car.|میرے پاس ایک گاڑی ہے۔
+I have a cat.|میرے پاس ایک بلی ہے۔
+He has a dog.|اس کے پاس ایک کتا ہے۔
+She has a red bag.|اس کے پاس ایک لال بیگ ہے۔
+We have a class today.|آج ہماری کلاس ہے۔
+They have a big house.|ان کے پاس ایک بڑا گھر ہے۔
+I like apples.|مجھے سیب پسند ہیں۔
+I like mangoes.|مجھے آم پسند ہیں۔
+I like to read books.|مجھے کتابیں پڑھنا پسند ہے۔
+I like to play cricket.|مجھے کرکٹ کھیلنا پسند ہے۔
+I love my family.|میں اپنے خاندان سے محبت کرتا ہوں۔
+I love my country.|میں اپنے ملک سے محبت کرتا ہوں۔
+She likes music.|اسے موسیقی پسند ہے۔
+He likes football.|اسے فٹ بال پسند ہے۔
+We like our university.|ہمیں اپنی یونیورسٹی پسند ہے۔
+I do not like tea.|مجھے چائے پسند نہیں ہے۔
+I eat an apple.|میں ایک سیب کھاتا ہوں۔
+I eat rice.|میں چاول کھاتا ہوں۔
+I eat breakfast at eight.|میں آٹھ بجے ناشتہ کرتا ہوں۔
+He eats bread.|وہ روٹی کھاتا ہے۔
+She drinks milk.|وہ دودھ پیتی ہے۔
+I drink water.|میں پانی پیتا ہوں۔
+We drink tea.|ہم چائے پیتے ہیں۔
+They eat fruit.|وہ پھل کھاتے ہیں۔
+The cat drinks milk.|بلی دودھ پیتی ہے۔
+The dog is running.|کتا دوڑ رہا ہے۔
+I am going to school.|میں اسکول جا رہا ہوں۔
+I am going to university.|میں یونیورسٹی جا رہا ہوں۔
+I am going home.|میں گھر جا رہا ہوں۔
+I am going to the market.|میں بازار جا رہا ہوں۔
+He is going to the office.|وہ دفتر جا رہا ہے۔
+She is going to the hospital.|وہ ہسپتال جا رہی ہے۔
+We are going to Lahore.|ہم لاہور جا رہے ہیں۔
+They are playing in the park.|وہ پارک میں کھیل رہے ہیں۔
+The children are playing.|بچے کھیل رہے ہیں۔
+I am reading a book.|میں ایک کتاب پڑھ رہا ہوں۔
+I am writing a letter.|میں ایک خط لکھ رہا ہوں۔
+I am studying English.|میں انگریزی پڑھ رہا ہوں۔
+She is cooking food.|وہ کھانا پکا رہی ہے۔
+He is driving a car.|وہ ایک گاڑی چلا رہا ہے۔
+The boy is sleeping.|لڑکا سو رہا ہے۔
+The girl is singing.|لڑکی گا رہی ہے۔
+The birds are flying.|پرندے اڑ رہے ہیں۔
+It is raining.|بارش ہو رہی ہے۔
+The sun is shining.|سورج چمک رہا ہے۔
+I live in Lahore.|میں لاہور میں رہتا ہوں۔
+I live in Pakistan.|میں پاکستان میں رہتا ہوں۔
+He lives in Karachi.|وہ کراچی میں رہتا ہے۔
+She works in a bank.|وہ ایک بینک میں کام کرتی ہے۔
+I work at a company.|میں ایک کمپنی میں کام کرتا ہوں۔
+I study software engineering.|میں سافٹ ویئر انجینئرنگ پڑھتا ہوں۔
+I am in the fifth semester.|میں پانچویں سمسٹر میں ہوں۔
+My university is very big.|میری یونیورسٹی بہت بڑی ہے۔
+My teacher is very kind.|میرے استاد بہت مہربان ہیں۔
+My father is a doctor.|میرے والد ایک ڈاکٹر ہیں۔
+My mother is a teacher.|میری والدہ استاد ہیں۔
+My brother is a student.|میرا بھائی طالب علم ہے۔
+My sister is very smart.|میری بہن بہت ہوشیار ہے۔
+My house is small.|میرا گھر چھوٹا ہے۔
+My room is clean.|میرا کمرہ صاف ہے۔
+My phone is new.|میرا فون نیا ہے۔
+My favourite colour is blue.|میرا پسندیدہ رنگ نیلا ہے۔
+My favourite fruit is mango.|میرا پسندیدہ پھل آم ہے۔
+My favourite food is rice.|میرا پسندیدہ کھانا چاول ہے۔
+My favourite game is cricket.|میرا پسندیدہ کھیل کرکٹ ہے۔
+The sky is blue.|آسمان نیلا ہے۔
+The grass is green.|گھاس سبز ہوتی ہے۔
+The sun is very hot.|سورج بہت گرم ہے۔
+The water is cold.|پانی ٹھنڈا ہے۔
+The tea is hot.|چائے گرم ہے۔
+The book is on the table.|کتاب میز پر ہے۔
+The cat is under the chair.|بلی کرسی کے نیچے ہے۔
+The keys are in the bag.|چابیاں بیگ میں ہیں۔
+The school is near my house.|اسکول میرے گھر کے قریب ہے۔
+The hospital is far from here.|ہسپتال یہاں سے بہت دور ہے۔
+It is very cold today.|آج بہت سردی ہے۔
+It is very hot today.|آج بہت گرمی ہے۔
+The weather is nice today.|موسم آج اچھا ہے۔
+Today is Monday.|آج پیر ہے۔
+Tomorrow is Friday.|کل جمعہ ہے۔
+Yesterday was Sunday.|کل اتوار تھا۔
+Today is my birthday.|آج میری سالگرہ ہے۔
+I am very happy.|میں بہت خوش ہوں۔
+I am sad.|میں اداس ہوں۔
+I am tired.|میں تھکا ہوا ہوں۔
+I am busy.|میں مصروف ہوں۔
+I am ready.|میں تیار ہوں۔
+I am late.|مجھے دیر ہو گئی ہے۔
+I am sorry for being late.|دیر سے آنے پر معذرت۔
+I am new here.|میں یہاں نیا ہوں۔
+I am learning German.|میں جرمن سیکھ رہا ہوں۔
+I am not hungry.|مجھے بھوک نہیں ہے۔
+I do not know.|مجھے نہیں معلوم۔
+I can speak English.|میں انگریزی بول سکتا ہوں۔
+I can speak Urdu.|میں اردو بول سکتا ہوں۔
+I cannot speak French.|میں فرانسیسی نہیں بول سکتا۔
+I can swim.|مجھے تیرنا آتا ہے۔
+He can drive a car.|وہ گاڑی چلا سکتا ہے۔
+She can cook very well.|وہ بہت اچھی طرح سے کھانا پکا سکتی ہے۔
+We can help you.|ہم آپ کی مدد کر سکتے ہیں۔
+Can you help me?|کیا آپ میری مدد کر سکتے ہیں؟
+Can you speak slowly?|کیا آپ آہستہ سے بات کر سکتے ہیں؟
+Can you repeat that?|کیا آپ اسے دہرا سکتے ہیں؟
+Can I come in?|کیا میں اندر آ سکتا ہوں؟
+Can I sit here?|کیا میں یہاں بیٹھ سکتا ہوں؟
+May I go outside?|کیا میں باہر جا سکتا ہوں؟
+Could you open the door?|کیا آپ دروازہ کھول سکتے ہیں؟
+Please open the window.|براہ مہربانی کھڑکی کھولیں۔
+Please close the door.|براہ مہربانی دروازہ بند کریں۔
+Please sit down.|براہ مہربانی بیٹھ جائیں۔
+Please stand up.|براہ مہربانی کھڑے ہو جائیں۔
+Please come here.|براہ مہربانی یہاں آئیں۔
+Please be quiet.|براہ مہربانی خاموش رہیں۔
+Please listen to me.|براہ مہربانی میری بات سنیں۔
+Please write your name.|برائے مہربانی اپنا نام لکھیں۔
+Please give me water.|براہ مہربانی مجھے پانی دیں۔
+Please wait a minute.|براہ مہربانی ایک منٹ انتظار کریں۔
+Open your book.|اپنی کتاب کھولیں۔
+Close your eyes.|اپنی آنکھیں بند کریں۔
+Read this page.|یہ صفحہ پڑھیں۔
+Do your homework.|اپنا ہوم ورک کریں۔
+Do not make noise.|شور نہ کریں۔
+Do not be late.|دیر نہ کریں۔
+Come tomorrow morning.|کل صبح آئیں۔
+Let us start the class.|آئیے کلاس شروع کریں۔
+What is your father's name?|آپ کے والد کا نام کیا ہے؟
+What do you do?|آپ کیا کرتے ہیں؟
+What are you doing?|آپ کیا کر رہے ہیں؟
+What is your favourite colour?|آپ کا پسندیدہ رنگ کیا ہے؟
+What is your favourite food?|آپ کا پسندیدہ کھانا کیا ہے؟
+What do you like to eat?|آپ کیا کھانا پسند کرتے ہیں؟
+What did you eat today?|آپ نے آج کیا کھایا؟
+What is the date today?|آج کیا تاریخ ہے؟
+What day is it today?|آج کون سا دن ہے؟
+What is the weather like?|موسم کیسا ہے؟
+Where is the library?|لائبریری کہاں ہے؟
+Where is the washroom?|غسل خانہ کہاں ہے؟
+Where is your house?|آپ کا گھر کہاں ہے؟
+Where is my pen?|میرا قلم کہاں ہے؟
+Where are you going?|آپ کہاں جا رہے ہیں؟
+Where do you study?|آپ کہاں پڑھتے ہیں؟
+Who is your teacher?|آپ کا اُستاد کون ہے؟
+Who is this man?|یہ آدمی کون ہے؟
+Who is she?|وہ کون ہے؟
+When is your exam?|آپ کا امتحان کب ہے؟
+When will you come?|آپ کب آئیں گے؟
+Why are you late?|آپ کو دیر کیوں ہوئی؟
+Why are you sad?|آپ اداس کیوں ہیں؟
+How is your family?|آپ کا خاندان کیسا ہے؟
+How is your health?|آپ کی صحت کیسی ہے؟
+How was your day?|آپ کا دن کیسا تھا؟
+How many brothers do you have?|آپ کے کتنے بھائی ہیں؟
+How far is the airport?|ہوائی اڈا کتنا دور ہے؟
+How do I go to the station?|میں اسٹیشن کیسے جاؤں؟
+Which class are you in?|آپ کون سی کلاس میں ہیں؟
+Which book do you want?|آپ کو کون سی کتاب چاہیے؟
+Do you like mangoes?|کیا آپ کو آم پسند ہیں؟
+Do you have a pen?|کیا آپ کے پاس قلم ہے؟
+Do you have any questions?|کیا آپ کا کوئی سوال ہے؟
+Are you a student?|کیا آپ طالب علم ہیں؟
+Are you hungry?|کیا آپ کو بھوک لگی ہے؟
+Are you ready?|کیا آپ تیار ہیں؟
+Are you from Pakistan?|کیا آپ پاکستان سے ہیں؟
+Is this your bag?|کیا یہ آپ کا بیگ ہے؟
+Is he your brother?|کیا وہ آپ کا بھائی ہے؟
+Did you finish your work?|کیا آپ نے اپنا کام ختم کیا؟
+Have you eaten lunch?|کیا آپ نے دوپہر کا کھانا کھایا ہے؟
+I want a glass of water.|مجھے ایک گلاس پانی چاہیے۔
+I want to learn programming.|میں پروگرامنگ سیکھنا چاہتا ہوں۔
+I want to go home.|میں گھر جانا چاہتا ہوں۔
+I want to become an engineer.|میں ایک انجینئر بننا چاہتا ہوں۔
+I want to sleep.|میں سونا چاہتا ہوں۔
+I need a doctor.|مجھے ڈاکٹر کی ضرورت ہے۔
+I need your help.|مجھے آپ کی مدد چاہیے۔
+I need more time.|مجھے مزید وقت چاہیے۔
+I have a headache.|میرے سر میں درد ہے۔
+I have a fever.|مجھے بخار ہے۔
+I am not feeling well.|میری طبیعت ٹھیک نہیں ہے۔
+Call the police.|پولیس کو بلائیں۔
+Call an ambulance.|ایمبولینس کو بلائیں۔
+I lost my phone.|میرا فون کھو گیا ہے۔
+I lost my way.|میں راستہ بھول گیا ہوں۔
+How much is the ticket?|ٹکٹ کتنا ہے؟
+The food is very tasty.|کھانا بہت مزیدار ہے۔
+This is very expensive.|یہ بہت مہنگا ہے۔
+This is very cheap.|یہ بہت سستا ہے۔
+I will see you tomorrow.|میں آپ سے کل ملوں گا۔
+I will call you later.|میں بعد میں آپ کو فون کروں گا۔
+I will come in the evening.|میں شام کو آؤں گا۔
+We will meet on Monday.|ہم پیر کو ملیں گے۔
+I went to the market yesterday.|میں کل بازار گیا تھا۔
+I visited my grandmother.|مَیں نے اپنی نانی سے ملاقات کی۔
+He bought a new car.|اس نے ایک نئی گاڑی خریدی۔
+She wrote a beautiful poem.|اس نے ایک خوبصورت نظم لکھی۔
+We watched a movie last night.|ہم نے کل رات ایک فلم دیکھی۔
+They won the match.|انہوں نے میچ جیت لیا۔
+The train is late.|ٹرین لیٹ ہے۔
+The shop is closed.|دکان بند ہے۔
+The office is open.|دفتر کھلا ہے۔
+The class starts at nine.|کلاس نو بجے شروع ہوتی ہے۔
+The exam is next week.|امتحان اگلے ہفتے ہے۔
+I passed the exam.|میں نے امتحان پاس کیا۔
+The project is complete.|پروجیکٹ مکمل ہو گیا ہے۔
+The computer is not working.|کمپیوٹر کام نہیں کر رہا۔
+The internet is very slow.|انٹرنیٹ بہت سست ہے۔
+Send me an email.|مجھے ایک ای میل بھیجیں۔
+Save the file.|فائل محفوظ کریں۔
+Thank you for your help.|آپ کی مدد کے لئے شکریہ۔
+Thank you for your time.|آپ کے وقت کا شکریہ۔
+Nice to see you again.|آپ کو پھر سے دیکھ کر اچھا لگا۔
+Have a safe journey.|آپ کا سفر محفوظ رہے۔
+Get well soon.|جلد صحت یاب ہوں۔
+Best of luck for your exam.|امتحان کے لیے نیک تمنائیں۔
+Welcome to our university.|ہماری یونیورسٹی میں خوش آمدید۔
+God bless you.|اللہ آپ کو برکت دے۔
+Take care of yourself.|اپنی دیکھ بھال کریں۔
+I am proud of you.|مجھے آپ پر فخر ہے۔
+Well done.|شاباش۔

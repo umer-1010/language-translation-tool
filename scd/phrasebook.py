@@ -28,15 +28,17 @@ def normalise(text):
     return text
 
 
-def load():
+def load(path=DATA):
     """Post: returns (section, {language: spellings}) for every data row."""
     rows, section = [], ""
-    for line in DATA.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("["):
             section = line.strip("[]")
         elif line and not line.startswith("#"):
             cells = line.split("|")
             cells = [cells[0] if cell == "=" else cell for cell in cells]
+            if section == "sentence":  # only the first columns are filled
+                cells += [""] * (len(LANGUAGES) - len(cells))
             assert len(cells) == len(LANGUAGES), f"bad row: {line}"
             spellings = [cell.split("/") for cell in cells]
             rows.append((section, dict(zip(LANGUAGES, spellings))))
@@ -51,7 +53,7 @@ def build_index(rows):
             continue
         for language, spellings in row.items():
             keys = index[language].setdefault(section, {})
-            for spelling in spellings:
+            for spelling in filter(None, spellings):
                 keys.setdefault(normalise(spelling), row)
     return index
 
@@ -103,7 +105,7 @@ def lookup(sentence, source, target):
     """
     key = normalise(sentence)
     for keys in INDEX[source].values():
-        if key in keys:
+        if key in keys and keys[key][target][0]:
             return keys[key][target][0]
     result = fill_template(key, source, target)
     if result:

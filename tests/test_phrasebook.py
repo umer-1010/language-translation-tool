@@ -9,7 +9,7 @@ WORDS = [(section, row) for section, row in ROWS if not section.startswith("say 
 @pytest.mark.parametrize("language", LANGUAGES)
 def test_every_word_and_phrase_is_understood(language):
     for _, row in WORDS:
-        for spelling in row[language]:
+        for spelling in filter(None, row[language]):
             assert lookup(spelling, language, "English"), spelling
 
 
@@ -45,3 +45,17 @@ def test_small_differences_in_typing_are_accepted(sentence, source, expected):
 ])
 def test_harder_sentences_are_left_for_the_model(sentence):
     assert lookup(sentence, "English", "Urdu") is None
+
+
+@pytest.mark.parametrize("sentence, urdu", [
+    ("I eat rice.", "میں چاول کھاتا ہوں۔"),
+    ("Please open the window", "براہ مہربانی کھڑکی کھولیں۔"),
+    ("i live in lahore", "میں لاہور میں رہتا ہوں۔"),
+])
+def test_checked_urdu_sentences_work_both_ways(sentence, urdu):
+    assert lookup(sentence, "English", "Urdu") == urdu
+    assert lookup(urdu, "Urdu", "English")
+
+
+def test_a_sentence_without_other_languages_still_uses_the_patterns():
+    assert lookup("I live in Lahore.", "English", "French")
