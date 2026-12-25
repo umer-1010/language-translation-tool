@@ -1,7 +1,7 @@
 """The application logic: detect the language, then translate."""
 
 from scd.accuracy import for_detection, hide_names, restore_names, tidy
-from scd.guess import guess
+from scd.guess import best_draft, guess
 from scd.models import (
     DETECTOR,
     detect_language,
@@ -21,15 +21,19 @@ from scd.rules import (
 
 AUTO = "Auto-detect"
 MIN_CONFIDENCE = 0.5
+MOSTLY_KNOWN = 0.75  # share of known words that settles an unclear detection
 SHORT = 50  # longest text that gets a draft while a model is loading
 
 
-async def find_source(text):
+async def find_source(text, target):
     """Post: returns a supported language name and how it was found."""
     name, confidence = await detect_language(for_detection(text))
     if confidence < MIN_CONFIDENCE:
         if looks_english(text):
             return "English", "common English words"
+        share, name, _ = best_draft(split_sentences(text), AUTO, target)
+        if share >= MOSTLY_KNOWN:
+            return name, "known words"
         raise TranslationError("Language not clear. Please choose it yourself.")
     if name not in LANGUAGES:
         raise TranslationError("The detected language is not supported.")
@@ -126,7 +130,7 @@ async def translate_text(text, source, target, accurate=True):
             )
     message = ""
     if source == AUTO:
-        source, how = await find_source(text)
+        source, how = await find_source(text, target)
         message = f"Detected language: {source} ({how}). "
     if source == target:
         raise TranslationError(f"The text is already in {target}.")

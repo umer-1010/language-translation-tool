@@ -119,16 +119,24 @@ def draft_text(sentences, source, target):
     return sum(shares) / len(shares), join(drafts, target)
 
 
-def guess(sentences, source, target):
+def best_draft(sentences, source, target):
     """Pre: at least one sentence and a supported target. A source that is not
     a language name (auto-detect) means every language is tried.
-    Post: (source, draft) with a non-empty draft, or None if no word is known.
+    Post: (share of known pieces, source, draft) of the best source language.
     """
-    assert sentences and target in LANGUAGES, "precondition of guess"
+    assert sentences and target in LANGUAGES, "precondition of best_draft"
     sources = [source]
     if source not in LANGUAGES:
         sources = [name for name in LANGUAGES if name != target]
     drafts = {name: draft_text(sentences, name, target) for name in sources}
     best = max(drafts, key=lambda name: drafts[name][0])
     share, draft = drafts[best]
-    return (best, draft) if share else None
+    return share, best, draft
+
+
+def guess(sentences, source, target):
+    """Post: (source, draft) with a non-empty draft, or None if no word is
+    known.
+    """
+    share, source, draft = best_draft(sentences, source, target)
+    return (source, draft) if share else None

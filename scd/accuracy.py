@@ -12,7 +12,7 @@ NAMES = {
     for spelling in row["English"]
 }
 
-QUESTION_WORDS = tuple("What Where Who How Why Is Are Do Can".split())
+QUESTION_WORDS = ("What", "Where", "Who", "How", "Why", "Is", "Are", "Do", "Can")
 NAME = "|".join(sorted(NAMES, key=len, reverse=True))
 NAME_RUN = re.compile(rf"\b(?:{NAME})\b(?: (?:{NAME})\b)*", re.IGNORECASE)
 

@@ -288,3 +288,9 @@ def test_loading_clears_only_its_own_progress(monkeypatch):
 
     assert asyncio.run(models.load_model("translation", "m")) == "translation m q8"
     assert list(downloads) == [("other", "b.onnx")]
+
+
+def test_known_words_settle_an_unclear_detection(fake):
+    fake["predictions"] = [{"label": "nld_Latn", "score": 0.2}]
+    _, message = translate("my friend eats rice")
+    assert "Detected language: English (known words)" in message
