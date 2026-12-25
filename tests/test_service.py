@@ -5,7 +5,7 @@ import pytest
 
 from scd import models
 from scd.rules import LANGUAGES, TranslationError
-from scd.service import AUTO, translate_text
+from scd.service import AUTO, quick_draft, translate_text
 
 
 @pytest.fixture
@@ -208,3 +208,29 @@ def test_download_progress_is_reported(monkeypatch):
     models.note_progress(SimpleNamespace(
         status="progress", name="m", file="a.onnx", loaded=25, total=100))
     assert models.download_fraction() == 0.25
+
+
+def test_draft_is_offered_while_the_model_is_not_loaded(fake):
+    translation, message = quick_draft("my friend eats rice", "English", "Urdu")
+    assert translation.startswith("میرا دوست")
+    assert "may be inaccurate" in message
+
+
+def test_no_draft_once_the_model_is_loaded(fake):
+    async def run():
+        await translate_text("my friend eats rice", "English", "Urdu")
+        return quick_draft("my friend eats rice", "English", "Urdu")
+
+    assert asyncio.run(run()) is None
+
+
+@pytest.mark.parametrize(
+    "text, source",
+    [
+        ("my friend eats rice " * 3, "English"),  # over 50 characters
+        ("how are you", "English"),  # the phrasebook answers this
+        ("میرا دوست", "Urdu"),  # already in the target language
+    ],
+)
+def test_no_draft_when_it_is_not_needed(fake, text, source):
+    assert quick_draft(text, source, "Urdu") is None

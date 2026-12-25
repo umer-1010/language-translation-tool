@@ -1,7 +1,14 @@
 """The application logic: detect the language, then translate."""
 
 from scd.accuracy import for_detection, hide_names, restore_names, tidy
-from scd.models import detect_language, model_steps, translate_sentence
+from scd.guess import guess
+from scd.models import (
+    DETECTOR,
+    detect_language,
+    is_ready,
+    model_steps,
+    translate_sentence,
+)
 from scd.phrasebook import lookup, translate_all
 from scd.rules import (
     LANGUAGES,
@@ -14,6 +21,7 @@ from scd.rules import (
 
 AUTO = "Auto-detect"
 MIN_CONFIDENCE = 0.5
+SHORT = 50  # longest text that gets a draft while a model is loading
 
 
 async def find_source(text):
@@ -62,6 +70,28 @@ async def translate_one(sentence, source, target, steps, accurate):
         if (source, target) == ("English", "Urdu"):
             return await translate_with_names(sentence, steps)
     return await translate_sentence(sentence, steps)
+
+
+def quick_draft(text, source, target):
+    """Post: (translation, message) to show while models load, or None if the
+    text is long, the models are ready or no word of it is known.
+    """
+    text = clean_text(text)
+    check_language(target)
+    if len(text) > SHORT or source == target or from_phrasebook(split_sentences(text), source, target):
+        return None
+    found = guess(split_sentences(text), source, target)
+    if not found:
+        return None
+    needed = [DETECTOR] if source == AUTO else []
+    source, translation = found
+    needed += [model_id for model_id, _ in model_steps(source, target)]
+    if is_ready(needed):
+        return None
+    return translation, (
+        "This may be inaccurate because the model is still being downloaded. "
+        f"It is a quick draft from {source} to {target}."
+    )
 
 
 async def translate_text(text, source, target, accurate=True):

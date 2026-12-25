@@ -8,7 +8,7 @@ import streamlit as st
 from scd.models import download_fraction
 from scd.phrasebook import examples
 from scd.rules import LANGUAGES, MAX_CHARS, TranslationError
-from scd.service import AUTO, translate_text
+from scd.service import AUTO, quick_draft, translate_text
 
 STYLE = """<style>
 @import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu");
@@ -53,7 +53,8 @@ st.title("Language Translation Tool")
 st.write("Detects the language of your text and translates it in your browser.")
 st.info(
     "Basic sentences are answered at once. Other sentences download a model "
-    "of about 150 MB the first time, then it is loaded from your browser."
+    "of about 150 MB the first time, then it is loaded from your browser. "
+    "While you wait, short text (up to 50 characters) gets a quick draft."
 )
 if download_fraction() is not None:
     st.caption(
@@ -76,10 +77,17 @@ text = st.text_area(f"Text (up to {MAX_CHARS} characters)", height=160)
 accurate = st.checkbox("Use the built-in phrasebook and name check", value=True)
 
 if st.button("Translate", type="primary"):
+    draft_box = st.empty()
     try:
+        draft = accurate and quick_draft(text, source, target)
+        if draft:
+            with draft_box.container():
+                show_translation(draft[0], target)
+                st.warning(draft[1])
         translation, message = await translate_with_progress(
             text, source, target, accurate
         )
+        draft_box.empty()
         show_translation(translation, target)
         st.success(message)
     except TranslationError as error:

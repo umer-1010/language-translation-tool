@@ -1,0 +1,172 @@
+# Common words, used only for a rough draft while a model is still loading.
+# Columns: English|Urdu|Hindi|Arabic|German|French|Spanish|Italian|Portuguese|Dutch|Russian|Turkish|Chinese|Japanese
+# [after] words follow their noun and [verb] words end the sentence in Urdu, Hindi, Turkish and Japanese.
+# An empty cell means the language leaves that word out.
+[word]
+I|میں|मैं|أنا|ich|je/j'|yo|io|eu|ik|я|ben|我|私は
+you|آپ|आप|أنت|du|vous/tu|tú|tu|você|je/jij|вы/ты|sen|你|あなたは
+he|وہ|वह|هو|er|il|él|lui|ele|hij|он|o|他|彼は
+she|وہ|वह|هي|sie|elle|ella|lei|ela|zij/ze|она|o|她|彼女は
+it|یہ|यह|هو|es|il|eso|esso|isso|het|оно|o|它|それは
+we|ہم|हम|نحن|wir|nous|nosotros|noi|nós|wij/we|мы|biz|我们|私たちは
+they|وہ|वे|هم|sie|ils|ellos|loro|eles|zij|они|onlar|他们|彼らは
+this|یہ|यह|هذا|dies/das|ceci/c'est|esto|questo|isto|dit|это|bu|这|これは
+that|وہ|वह|ذلك|jenes|cela|eso|quello|aquilo|dat|то|şu|那|それは
+these|یہ|ये|هؤلاء|diese|ces|estos|questi|estes|deze|эти|bunlar|这些|これらは
+my|میرا/میری/میرے|मेरा/मेरी/मेरे|لي|mein/meine|mon/ma/mes|mi/mis|mio/mia/miei|meu/minha|mijn|мой/моя/мои|benim|我的|私の
+your|آپ کا/آپ کی|आपका/आपकी|لك|dein/deine/ihr|votre/ton|tu/su|tuo/tua|seu/sua|jouw/je|ваш/твой|senin|你的|あなたの
+his|اس کا|उसका|له|sein|son|su|suo|dele|zijn|его|onun|他的|彼の
+her|اس کی|उसकी|لها|ihr|sa|su|sua|dela|haar|её|onun|她的|彼女の
+our|ہمارا/ہماری|हमारा/हमारी|لنا|unser|notre|nuestro|nostro|nosso|ons/onze|наш/наша|bizim|我们的|私たちの
+me|مجھے|मुझे|ـني|mich/mir|moi|me|me|me|mij|меня/мне|bana|我|私に
+what|کیا|क्या|ماذا|was|quoi/qu'est-ce que|qué|cosa|o que|wat|что|ne|什么|何
+where|کہاں|कहाँ|أين|wo|où|dónde|dove|onde|waar|где|nerede|哪里|どこ
+who|کون|कौन|من|wer|qui|quién|chi|quem|wie|кто|kim|谁|誰
+when|کب|कब|متى|wann|quand|cuándo|quando|quando|wanneer|когда|ne zaman|什么时候|いつ
+why|کیوں|क्यों|لماذا|warum|pourquoi|por qué|perché|por que|waarom|почему|neden|为什么|なぜ
+how|کیسے|कैसे|كيف|wie|comment|cómo|come|como|hoe|как|nasıl|怎么|どう
+which|کون سا|कौन सा|أي|welche|quel|cuál|quale|qual|welke|какой|hangi|哪个|どれ
+how many|کتنے|कितने|كم|wie viele|combien|cuántos|quanti|quantos|hoeveel|сколько|kaç|多少|いくつ
+not|نہیں|नहीं|ليس/لا|nicht|ne pas/pas|no|non|não|niet|не|değil|不|ない
+and|اور|और|و|und|et|y|e|e|en|и|ve|和|と
+or|یا|या|أو|oder|ou|o|o|ou|of|или|veya|或者|または
+but|لیکن|लेकिन|لكن|aber|mais|pero|ma|mas|maar|но|ama|但是|でも
+very|بہت|बहुत|جداً|sehr|très|muy|molto|muito|heel/zeer|очень|çok|很|とても
+please|براہ کرم|कृपया|من فضلك|bitte|s'il vous plaît|por favor|per favore|por favor|alsjeblieft|пожалуйста|lütfen|请|お願いします
+here|یہاں|यहाँ|هنا|hier|ici|aquí|qui|aqui|hier|здесь|burada|这里|ここ
+there|وہاں|वहाँ|هناك|dort|là|allí|là|lá|daar|там|orada|那里|そこ
+today|آج|आज|اليوم|heute|aujourd'hui|hoy|oggi|hoje|vandaag|сегодня|bugün|今天|今日
+tomorrow|کل|कल|غداً|morgen|demain|mañana|domani|amanhã|morgen|завтра|yarın|明天|明日
+yesterday|کل|कल|أمس|gestern|hier|ayer|ieri|ontem|gisteren|вчера|dün|昨天|昨日
+now|اب|अब|الآن|jetzt|maintenant|ahora|adesso|agora|nu|сейчас|şimdi|现在|今
+morning|صبح|सुबह|الصباح|Morgen|matin|mañana|mattina|manhã|ochtend|утро|sabah|早上|朝
+night|رات|रात|الليل|Nacht|nuit|noche|notte|noite|nacht|ночь|gece|晚上|夜
+day|دن|दिन|يوم|Tag|jour|día|giorno|dia|dag|день|gün|天|日
+week|ہفتہ|सप्ताह|أسبوع|Woche|semaine|semana|settimana|semana|week|неделя|hafta|星期|週
+time|وقت|समय|الوقت|Zeit|temps|tiempo|tempo|tempo|tijd|время|zaman|时间|時間
+Monday|پیر|सोमवार|الاثنين|Montag|lundi|lunes|lunedì|segunda-feira|maandag|понедельник|pazartesi|星期一|月曜日
+Friday|جمعہ|शुक्रवार|الجمعة|Freitag|vendredi|viernes|venerdì|sexta-feira|vrijdag|пятница|cuma|星期五|金曜日
+Sunday|اتوار|रविवार|الأحد|Sonntag|dimanche|domingo|domenica|domingo|zondag|воскресенье|pazar|星期天|日曜日
+student|طالب علم|छात्र|طالب|Student|étudiant|estudiante|studente|estudante|student|студент|öğrenci|学生|学生
+teacher|استاد|शिक्षक|معلم|Lehrer|professeur|profesor/maestro|insegnante|professor|leraar|учитель|öğretmen|老师|先生
+engineer|انجینئر|इंजीनियर|مهندس|Ingenieur|ingénieur|ingeniero|ingegnere|engenheiro|ingenieur|инженер|mühendis|工程师|エンジニア
+doctor|ڈاکٹر|डॉक्टर|طبيب|Arzt|médecin/docteur|médico/doctor|medico/dottore|médico|dokter|врач|doktor|医生|医者
+friend|دوست|दोस्त|صديق|Freund|ami|amigo|amico|amigo|vriend|друг|arkadaş|朋友|友達
+family|خاندان|परिवार|عائلة|Familie|famille|familia|famiglia|família|familie|семья|aile|家庭|家族
+father|والد/ابو|पिता|أب|Vater|père|padre|padre|pai|vader|отец|baba|爸爸|父
+mother|والدہ/امی|माँ|أم|Mutter|mère|madre|madre|mãe|moeder|мать|anne|妈妈|母
+brother|بھائی|भाई|أخ|Bruder|frère|hermano|fratello|irmão|broer|брат|kardeş|兄弟|兄
+sister|بہن|बहन|أخت|Schwester|sœur|hermana|sorella|irmã|zus|сестра|kız kardeş|姐妹|姉
+boy|لڑکا|लड़का|ولد|Junge|garçon|niño/chico|ragazzo|menino|jongen|мальчик|erkek çocuk|男孩|男の子
+girl|لڑکی|लड़की|بنت|Mädchen|fille|niña/chica|ragazza|menina|meisje|девочка|kız|女孩|女の子
+man|آدمی|आदमी|رجل|Mann|homme|hombre|uomo|homem|man|мужчина|adam|男人|男の人
+children|بچے|बच्चे|أطفال|Kinder|enfants|niños|bambini|crianças|kinderen|дети|çocuklar|孩子们|子供たち
+name|نام|नाम|اسم|Name|nom|nombre|nome|nome|naam|имя|isim|名字|名前
+house|گھر|घर|بيت|Haus|maison|casa|casa|casa|huis|дом|ev|房子|家
+home|گھر|घर|البيت|nach Hause|chez moi|a casa|a casa|para casa|naar huis|домой|eve|家|家
+room|کمرہ|कमरा|غرفة|Zimmer|chambre|habitación|camera|quarto|kamer|комната|oda|房间|部屋
+school|اسکول|स्कूल|المدرسة|Schule|école|escuela|scuola|escola|school|школа|okul|学校|学校
+university|یونیورسٹی|विश्वविद्यालय|الجامعة|Universität|université|universidad|università|universidade|universiteit|университет|üniversite|大学|大学
+class|کلاس|कक्षा|الصف|Unterricht|cours|clase|lezione|aula|les|урок|ders|课|授業
+office|دفتر|दफ़्तर|المكتب|Büro|bureau|oficina|ufficio|escritório|kantoor|офис|ofis|办公室|会社
+hospital|ہسپتال|अस्पताल|المستشفى|Krankenhaus|hôpital|hospital|ospedale|hospital|ziekenhuis|больница|hastane|医院|病院
+market|بازار|बाज़ार|السوق|Markt|marché|mercado|mercato|mercado|markt|рынок|pazar|市场|市場
+library|لائبریری|पुस्तकालय|المكتبة|Bibliothek|bibliothèque|biblioteca|biblioteca|biblioteca|bibliotheek|библиотека|kütüphane|图书馆|図書館
+book|کتاب|किताब|كتاب|Buch|livre|libro|libro|livro|boek|книга|kitap|书|本
+pen|قلم|कलम|قلم|Stift|stylo|bolígrafo|penna|caneta|pen|ручка|kalem|笔|ペン
+chair|کرسی|कुर्सी|كرسي|Stuhl|chaise|silla|sedia|cadeira|stoel|стул|sandalye|椅子|椅子
+table|میز|मेज़|طاولة|Tisch|table|mesa|tavolo|mesa|tafel|стол|masa|桌子|机
+door|دروازہ|दरवाज़ा|الباب|Tür|porte|puerta|porta|porta|deur|дверь|kapı|门|ドア
+window|کھڑکی|खिड़की|النافذة|Fenster|fenêtre|ventana|finestra|janela|raam|окно|pencere|窗户|窓
+car|گاڑی|गाड़ी|سيارة|Auto|voiture|coche|macchina|carro|auto|машина|araba|汽车|車
+phone|فون|फ़ोन|هاتف|Telefon|téléphone|teléfono|telefono|telefone|telefoon|телефон|telefon|手机|電話
+computer|کمپیوٹر|कंप्यूटर|حاسوب|Computer|ordinateur|computadora|computer|computador|computer|компьютер|bilgisayar|电脑|パソコン
+bag|بیگ|बैग|حقيبة|Tasche|sac|bolsa|borsa|bolsa|tas|сумка|çanta|包|かばん
+food|کھانا|खाना|طعام|Essen|nourriture|comida|cibo|comida|eten|еда|yemek|食物|食べ物
+water|پانی|पानी|ماء|Wasser|eau|agua|acqua|água|water|вода|su|水|水
+tea|چائے|चाय|شاي|Tee|thé|té|tè|chá|thee|чай|çay|茶|お茶
+milk|دودھ|दूध|حليب|Milch|lait|leche|latte|leite|melk|молоко|süt|牛奶|牛乳
+bread|روٹی|रोटी|خبز|Brot|pain|pan|pane|pão|brood|хлеб|ekmek|面包|パン
+rice|چاول|चावल|أرز|Reis|riz|arroz|riso|arroz|rijst|рис|pirinç|米饭|ご飯
+fruit|پھل|फल|فاكهة|Obst|fruit|fruta|frutta|fruta|fruit|фрукт|meyve|水果|果物
+breakfast|ناشتہ|नाश्ता|الفطور|Frühstück|petit déjeuner|desayuno|colazione|café da manhã|ontbijt|завтрак|kahvaltı|早饭|朝ご飯
+game|کھیل|खेल|لعبة|Spiel|jeu|juego|gioco|jogo|spel|игра|oyun|游戏|ゲーム
+music|موسیقی|संगीत|الموسيقى|Musik|musique|música|musica|música|muziek|музыка|müzik|音乐|音楽
+colour/color|رنگ|रंग|لون|Farbe|couleur|color|colore|cor|kleur|цвет|renk|颜色|色
+red|لال|लाल|أحمر|rot|rouge|rojo|rosso|vermelho|rood|красный|kırmızı|红色|赤
+blue|نیلا|नीला|أزرق|blau|bleu|azul|blu|azul|blauw|синий|mavi|蓝色|青
+green|ہرا|हरा|أخضر|grün|vert|verde|verde|verde|groen|зелёный|yeşil|绿色|緑
+big|بڑا|बड़ा|كبير|groß|grand|grande|grande|grande|groot|большой|büyük|大|大きい
+small|چھوٹا|छोटा|صغير|klein|petit|pequeño|piccolo|pequeno|klein|маленький|küçük|小|小さい
+new|نیا/نئی|नया|جديد|neu|nouveau|nuevo|nuovo|novo|nieuw|новый|yeni|新|新しい
+old|پرانا|पुराना|قديم|alt|vieux|viejo|vecchio|velho|oud|старый|eski|旧|古い
+good|اچھا|अच्छा|جيد|gut|bon|bueno|buono|bom|goed|хороший|iyi|好|いい
+bad|برا|बुरा|سيئ|schlecht|mauvais|malo|cattivo|mau|slecht|плохой|kötü|坏|悪い
+beautiful|خوبصورت|सुंदर|جميل|schön|beau|bonito|bello|bonito|mooi|красивый|güzel|漂亮|きれい
+hot|گرم|गरम|حار|heiß|chaud|caliente|caldo|quente|heet|горячий|sıcak|热|暑い
+cold|ٹھنڈا|ठंडा|بارد|kalt|froid|frío|freddo|frio|koud|холодный|soğuk|冷|寒い
+happy|خوش|खुश|سعيد|glücklich|heureux|feliz|felice|feliz|blij|счастливый|mutlu|高兴|嬉しい
+sad|اداس|उदास|حزين|traurig|triste|triste|triste|triste|verdrietig|грустный|üzgün|难过|悲しい
+tired|تھکا ہوا|थका हुआ|متعب|müde|fatigué|cansado|stanco|cansado|moe|усталый|yorgun|累|疲れた
+busy|مصروف|व्यस्त|مشغول|beschäftigt|occupé|ocupado|occupato|ocupado|druk|занят|meşgul|忙|忙しい
+late|دیر سے|देर से|متأخر|spät|en retard|tarde|in ritardo|atrasado|laat|поздно|geç|迟|遅い
+ready|تیار|तैयार|جاهز|bereit|prêt|listo|pronto|pronto|klaar|готов|hazır|准备好|準備ができた
+expensive|مہنگا|महंगा|غالي|teuer|cher|caro|caro|caro|duur|дорогой|pahalı|贵|高い
+cheap|سستا|सस्ता|رخيص|billig|pas cher|barato|economico|barato|goedkoop|дешёвый|ucuz|便宜|安い
+English|انگریزی|अंग्रेज़ी|الإنجليزية|Englisch|anglais|inglés|inglese|inglês|Engels|английский|İngilizce|英语|英語
+Urdu|اردو|उर्दू|الأردية|Urdu|ourdou|urdu|urdu|urdu|Urdu|урду|Urduca|乌尔都语|ウルドゥー語
+one|ایک|एक|واحد|eins|un|uno|uno|um|een|один|bir|一|一
+two|دو|दो|اثنان|zwei|deux|dos|due|dois|twee|два|iki|两|二
+three|تین|तीन|ثلاثة|drei|trois|tres|tre|três|drie|три|üç|三|三
+four|چار|चार|أربعة|vier|quatre|cuatro|quattro|quatro|vier|четыре|dört|四|四
+five|پانچ|पाँच|خمسة|fünf|cinq|cinco|cinque|cinco|vijf|пять|beş|五|五
+[after]
+in|میں|में|في|in|dans|en|in|em|in|в|de|在|で
+on|پر|पर|على|auf|sur|sobre/en|su|sobre/em|op|на|üstünde|上|の上に
+under|کے نیچے|के नीचे|تحت|unter|sous|debajo de|sotto|debaixo de|onder|под|altında|下面|の下に
+near|کے قریب|के पास|قرب|nahe|près de|cerca de|vicino a|perto de|dichtbij|около|yakınında|附近|の近くに
+at|پر|पर|عند|bei/um|à|en/a las|a/alle|em/às|bij/om|в|de|在|に
+to|کو|को|إلى|zu/nach|à|a|a|para|naar|в|e|去|へ
+from|سے|से|من|von/aus|de|de/desde|da|de|van/uit|из|den|从|から
+for|کے لیے|के लिए|لـ|für|pour|para|per|para|voor|для|için|为了|のために
+with|کے ساتھ|के साथ|مع|mit|avec|con|con|com|met|с|ile|和|と一緒に
+of|کا|का|من|von|de|de|di|de|van|из|in|的|の
+[verb]
+am|ہوں|हूँ||bin|suis|soy/estoy|sono|sou/estou|ben|||是|です
+is|ہے|है||ist|est|es/está|è|é/está|is|||是|です
+are|ہیں|हैं||sind|sont/êtes|son/eres/están|siete/sei/sono|são/estão|zijn|||是|です
+was|تھا|था|كان|war|était|era/estaba|era|era/estava|was|был|idi|是|でした
+am going|جا رہا ہوں|जा रहा हूँ|أذهب|gehe|vais|voy|vado|vou|ga|иду|gidiyorum|要去|行きます
+is going|جا رہا ہے|जा रहा है|يذهب|geht|va|va|va|vai|gaat|идёт|gidiyor|要去|行きます
+are going|جا رہے ہیں|जा रहे हैं|يذهبون|gehen|allez|van|vanno|vão|gaan|идут|gidiyorlar|要去|行きます
+go|جاتا ہوں|जाता हूँ|أذهب|gehe|vais|voy|vado|vou|ga|иду|giderim|去|行きます
+come|آؤ|आओ|تعال|komm|venez|ven|vieni|venha|kom|приходите|gel|来|来てください
+eat|کھاتا ہوں|खाता हूँ|آكل|esse|mange|como|mangio|como|eet|ем|yerim|吃|食べます
+eats|کھاتا ہے|खाता है|يأكل|isst|mange|come|mangia|come|eet|ест|yer|吃|食べます
+drink|پیتا ہوں|पीता हूँ|أشرب|trinke|bois|bebo|bevo|bebo|drink|пью|içerim|喝|飲みます
+drinks|پیتا ہے|पीता है|يشرب|trinkt|boit|bebe|beve|bebe|drinkt|пьёт|içer|喝|飲みます
+read/reading|پڑھتا ہوں|पढ़ता हूँ|أقرأ|lese|lis|leo|leggo|leio|lees|читаю|okuyorum|读|読みます
+write/writing|لکھتا ہوں|लिखता हूँ|أكتب|schreibe|écris|escribo|scrivo|escrevo|schrijf|пишу|yazıyorum|写|書きます
+study/studying|پڑھتا ہوں|पढ़ता हूँ|أدرس|studiere|étudie|estudio|studio|estudo|studeer|учусь|okuyorum|学习|勉強します
+play/playing|کھیلتا ہوں|खेलता हूँ|ألعب|spiele|joue|juego|gioco|jogo|speel|играю|oynuyorum|玩|遊びます
+work/works|کام کرتا ہوں|काम करता हूँ|أعمل|arbeite|travaille|trabajo|lavoro|trabalho|werk|работаю|çalışıyorum|工作|働きます
+live|رہتا ہوں|रहता हूँ|أسكن|wohne|habite|vivo|abito|moro|woon|живу|yaşıyorum|住|住んでいます
+lives|رہتا ہے|रहता है|يسكن|wohnt|habite|vive|abita|mora|woont|живёт|yaşıyor|住|住んでいます
+have|کے پاس ہے|के पास है|عندي|habe|ai|tengo|ho|tenho|heb|есть|var|有|持っています
+has|کے پاس ہے|के पास है|عنده|hat|a|tiene|ha|tem|heeft|есть|var|有|持っています
+want|چاہتا ہوں|चाहता हूँ|أريد|will/möchte|veux|quiero|voglio|quero|wil|хочу|istiyorum|想要|欲しいです
+need|کی ضرورت ہے|की ज़रूरत है|أحتاج|brauche|ai besoin de|necesito|ho bisogno di|preciso de|heb nodig|нужно|ihtiyacım var|需要|必要です
+like|پسند ہے|पसंद है|أحب|mag|aime|me gusta|mi piace|gosto de|hou van|люблю|severim|喜欢|好きです
+likes|پسند کرتا ہے|पसंद करता है|يحب|mag|aime|le gusta|gli piace|gosta de|houdt van|любит|sever|喜欢|好きです
+love|سے محبت ہے|से प्यार है|أحب|liebe|aime|amo|amo|amo|hou van|люблю|seviyorum|爱|愛しています
+know|جانتا ہوں|जानता हूँ|أعرف|weiß|sais|sé|so|sei|weet|знаю|biliyorum|知道|知っています
+can|سکتا ہوں|सकता हूँ|أستطيع|kann|peux|puedo|posso|posso|kan|могу|yapabilirim|能|できます
+speak|بولتا ہوں|बोलता हूँ|أتكلم|spreche|parle|hablo|parlo|falo|spreek|говорю|konuşurum|说|話します
+help|مدد|मदद|ساعد|helfen|aider|ayudar|aiutare|ajudar|helpen|помочь|yardım|帮助|手伝います
+give|دو|दो|أعطني|gib|donnez|dame|dammi|dê|geef|дайте|ver|给|ください
+open|کھولیں|खोलें|افتح|öffnen|ouvrez|abre|apri|abra|open|откройте|aç|打开|開けてください
+close|بند کریں|बंद करें|أغلق|schließen|fermez|cierra|chiudi|feche|sluit|закройте|kapat|关上|閉めてください
+sit|بیٹھیں|बैठें|اجلس|sitzen|asseyez-vous|siéntate|siediti|sente-se|zit|садитесь|otur|坐|座ってください
+see|دیکھیں|देखें|أرى|sehe|vois|veo|vedo|vejo|zie|вижу|görüyorum|看|見ます
+sleeping|سو رہا ہے|सो रहा है|ينام|schläft|dort|duerme|dorme|está dormindo|slaapt|спит|uyuyor|在睡觉|寝ています
+running|دوڑ رہا ہے|दौड़ रहा है|يجري|läuft|court|corre|corre|está correndo|rent|бежит|koşuyor|在跑|走っています
