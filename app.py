@@ -5,10 +5,10 @@ import html
 
 import streamlit as st
 
-from scd.models import download_fraction
+from scd.models import download_fraction, is_loading, is_ready
 from scd.phrasebook import examples
 from scd.rules import LANGUAGES, MAX_CHARS, TranslationError
-from scd.service import AUTO, quick_draft, translate_text
+from scd.service import AUTO, preload, quick_draft, translate_text
 
 STYLE = """<style>
 @import url("https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu");
@@ -36,6 +36,23 @@ async def translate_with_progress(text, source, target, accurate):
     return task.result()
 
 
+def show_status(place, needed):
+    """Show how much of the models has arrived, or that they are ready."""
+    if not needed:
+        place.empty()
+    elif is_loading(needed):
+        fraction = download_fraction() or 0.0
+        place.progress(
+            fraction,
+            text=f"Downloading the translation model: {fraction:.0%}. "
+            "Basic words and sentences work now.",
+        )
+    elif is_ready(needed):
+        place.caption("✅ The translation model is ready.")
+    else:
+        place.warning("The model did not download. Check your connection.")
+
+
 def show_translation(translation, target):
     """Show large text, right to left where the language needs it."""
     code = LANGUAGES[target][0]
@@ -52,15 +69,12 @@ st.html(STYLE)
 st.title("Language Translation Tool")
 st.write("Detects the language of your text and translates it in your browser.")
 st.info(
-    "Basic sentences are answered at once. Other sentences download a model "
-    "of about 150 MB the first time, then it is loaded from your browser. "
-    "While you wait, short text (up to 50 characters) gets a quick draft."
+    "The translation model (about 170 MB) starts downloading as soon as the "
+    "page opens, and your browser keeps it for next time. Basic words and "
+    "sentences are answered at once. While you wait, other short text (up to "
+    "50 characters) gets a quick draft."
 )
-if download_fraction() is not None:
-    st.caption(
-        f"A model is downloading: {download_fraction():.0%}. "
-        "Basic sentences work now."
-    )
+status = st.empty()
 with st.expander("What is answered at once, without a download"):
     st.write(
         "These phrases, names, animals, fruits and places in all languages, "
@@ -75,6 +89,8 @@ source = left.selectbox("From", [AUTO] + names)
 target = right.selectbox("To", names, index=names.index("Urdu"))
 text = st.text_area(f"Text (up to {MAX_CHARS} characters)", height=160)
 accurate = st.checkbox("Use the built-in phrasebook and name check", value=True)
+needed = preload(source, target)
+show_status(status, needed)
 
 if st.button("Translate", type="primary"):
     draft_box = st.empty()
@@ -92,3 +108,8 @@ if st.button("Translate", type="primary"):
         st.success(message)
     except TranslationError as error:
         st.warning(str(error))
+
+while is_loading(needed):
+    show_status(status, needed)
+    await asyncio.sleep(0.3)
+show_status(status, needed)

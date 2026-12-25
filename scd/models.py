@@ -26,6 +26,7 @@ NO_ONLINE_TARGET = {"ja"}
 
 _loading = {}  # model id to the task that loads it
 _downloads = {}
+_active = set()  # models that are being downloaded now
 
 
 def note_progress(info):
@@ -47,21 +48,37 @@ async def load_model(task, model_id):
 
     transformers = await import_transformers_js(TRANSFORMERS_JS)
     options = {"dtype": "q8", "progress_callback": create_proxy(note_progress)}
+    _active.add(model_id)
     try:
         return await transformers.pipeline(task, model_id, options)
     finally:
-        for key in [key for key in _downloads if key[0] == model_id]:
-            del _downloads[key]
+        _active.discard(model_id)
+        if not _active:  # keeps the percentage from jumping back
+            _downloads.clear()
+
+
+def has_failed(loading):
+    """Post: True if this download ended without a model."""
+    return loading.done() and (loading.cancelled() or bool(loading.exception()))
+
+
+def start_model(task, model_id):
+    """Start a download without waiting for it. Each model is loaded once.
+    Post: returns the one download of this model, started again if it failed.
+    """
+    loading = _loading.get(model_id)
+    if loading is None or has_failed(loading):
+        loading = _loading[model_id] = asyncio.ensure_future(
+            load_model(task, model_id)
+        )
+    return loading
 
 
 async def get_model(task, model_id):
-    """Load each model once. A request made during a download waits for the
-    same download instead of starting another one.
-    """
-    if model_id not in _loading:
-        _loading[model_id] = asyncio.ensure_future(load_model(task, model_id))
+    """A request made during a download waits for the same download."""
+    loading = start_model(task, model_id)
     try:
-        return await asyncio.shield(_loading[model_id])
+        return await asyncio.shield(loading)
     except Exception:
         _loading.pop(model_id, None)
         raise
@@ -70,10 +87,13 @@ async def get_model(task, model_id):
 def is_ready(model_ids):
     """Post: True if all these models are already loaded."""
     tasks = [_loading.get(model_id) for model_id in model_ids]
-    return all(
-        task and task.done() and not task.cancelled() and not task.exception()
-        for task in tasks
-    )
+    return all(task and task.done() and not has_failed(task) for task in tasks)
+
+
+def is_loading(model_ids):
+    """Post: True while at least one of these models is being downloaded."""
+    tasks = [_loading.get(model_id) for model_id in model_ids]
+    return any(task and not task.done() for task in tasks)
 
 
 async def run_model(task, model_id, text, options):

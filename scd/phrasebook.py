@@ -122,12 +122,12 @@ def lookup(sentence, source, target):
     return " ".join(results) if all(results) else None
 
 
-def translate_all(sentences, sources, target):
+def translate_all(sentences, sources, target, find=lookup):
     """Post: (source, translation) if one source language knows every
     sentence, else None.
     """
     for source in sources:
-        results = [lookup(sentence, source, target) for sentence in sentences]
+        results = [find(sentence, source, target) for sentence in sentences]
         if all(results):
             return source, join(results, target)
     return None

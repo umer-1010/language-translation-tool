@@ -1,6 +1,6 @@
 import pytest
 
-from scd.guess import MEMORY, guess
+from scd.guess import MEMORY, best_draft, guess
 from scd.phrasebook import lookup
 from scd.rules import LANGUAGES
 
@@ -69,3 +69,11 @@ def test_punctuation_alone_gets_no_full_stop():
 def test_guess_preconditions(sentences, target):
     with pytest.raises(AssertionError):
         guess(sentences, "English", target)
+
+
+def test_a_draft_uses_the_checked_single_words():
+    sentences = ["my friend plays in the garden"]
+
+    _, _, draft = best_draft(sentences, "English", "Urdu")
+
+    assert "باغ" in draft

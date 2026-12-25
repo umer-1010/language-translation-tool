@@ -17,6 +17,25 @@ NAME = "|".join(sorted(NAMES, key=len, reverse=True))
 NAME_RUN = re.compile(rf"\b(?:{NAME})\b(?: (?:{NAME})\b)*", re.IGNORECASE)
 
 
+# Hindi letters that a model sometimes leaves inside Urdu, and their Urdu form.
+HINDI_TO_URDU = {
+    ord(pair[0]): pair[1:]
+    for pair in (
+        "अا", "आآ", "इا", "ईای", "उا", "ऊاو", "एاے", "ऐاے", "ओاو", "औاو", "कک",
+        "खکھ", "गگ", "घگھ", "ङن", "चچ", "छچھ", "जج", "झجھ", "ञن", "टٹ", "ठٹھ",
+        "डڈ", "ढڈھ", "णن", "तت", "थتھ", "दد", "धدھ", "नن", "पپ", "फپھ", "बب",
+        "भبھ", "मم", "यی", "रر", "लل", "वو", "शش", "षش", "सس", "हہ", "ाا", "ीی",
+        "ूو", "ेی", "ैی", "ोو", "ौو", "ंں", "ँں", "ःہ", "ि", "ु", "्", "़",
+    )
+}
+
+
+def to_urdu_script(text):
+    """Post: the text has no Hindi letters left, for example पेन becomes پین."""
+    text = re.sub("े(?![\u0900-\u097f])", "ے", text)
+    return text.translate(HINDI_TO_URDU)
+
+
 def tidy(sentence):
     """Post: starts with a capital, "I" is capital and an end mark is present.
     The models translate tidy English much better.

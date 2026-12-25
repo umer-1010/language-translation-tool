@@ -22,6 +22,8 @@ WORDS = build_index(
 )
 
 VERB_LAST = ("Urdu", "Hindi", "Turkish", "Japanese")
+NOUNS = ("noun", "animal", "fruit", "place")
+SAME_ORDER = ("Urdu", "Hindi")  # word by word is correct for "this is a pen"
 FULL_STOP = {"Urdu": "۔", "Hindi": "।", "Chinese": "。", "Japanese": "。"}
 QUESTION_MARK = {"Urdu": "؟", "Arabic": "؟", "Chinese": "？", "Japanese": "？"}
 
@@ -95,7 +97,9 @@ def word_by_word(sentence, source, target):
     """
     pieces = match_words(sentence, source)
     translated = [
-        (found[0], found[1][target][0]) if found else ("", piece)
+        (found[0], found[1][target][0])
+        if found
+        else ("", lookup(piece, source, target) or piece)
         for piece, found in pieces
     ]
     words = [word for _, word in reorder(translated, target) if word]
@@ -104,6 +108,35 @@ def word_by_word(sentence, source, target):
     share = sum(found is not None for _, found in pieces) / len(pieces)
     text = join(words, target)
     return share, text[:1].upper() + text[1:] + end_mark(sentence, target)
+
+
+def is_pointing(pieces):
+    """Post: True for "this/that (is) (one) <noun>" made of known pieces."""
+    if len(pieces) < 2 or not all(found for _, found in pieces):
+        return False
+    first, *middle, (_, last) = pieces
+    return (
+        first[0] in ("this", "that")
+        and all(piece in ("is", "one") for piece, _ in middle)
+        and last[0] in NOUNS
+    )
+
+
+def known_answer(sentence, source, target):
+    """Post: an answer from the checked lists, or None. These are the
+    phrasebook, one known word, and short "this pen" phrases, which the models
+    often get wrong.
+    """
+    known = lookup(sentence, source, target)
+    if known:
+        return known
+    pieces = match_words(sentence, source)
+    if len(pieces) == 1 and pieces[0][1]:
+        section, row = pieces[0][1]
+        return None if section in ("verb", "after") else row[target][0] or None
+    if source == "English" and target in SAME_ORDER and is_pointing(pieces):
+        return word_by_word(sentence, source, target)[1]
+    return None
 
 
 def draft_text(sentences, source, target):

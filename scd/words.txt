@@ -47,6 +47,7 @@ time|وقت|समय|الوقت|Zeit|temps|tiempo|tempo|tempo|tijd|время|z
 Monday|پیر|सोमवार|الاثنين|Montag|lundi|lunes|lunedì|segunda-feira|maandag|понедельник|pazartesi|星期一|月曜日
 Friday|جمعہ|शुक्रवार|الجمعة|Freitag|vendredi|viernes|venerdì|sexta-feira|vrijdag|пятница|cuma|星期五|金曜日
 Sunday|اتوار|रविवार|الأحد|Sonntag|dimanche|domingo|domenica|domingo|zondag|воскресенье|pazar|星期天|日曜日
+[noun]
 student|طالب علم|छात्र|طالب|Student|étudiant|estudiante|studente|estudante|student|студент|öğrenci|学生|学生
 teacher|استاد|शिक्षक|معلم|Lehrer|professeur|profesor/maestro|insegnante|professor|leraar|учитель|öğretmen|老师|先生
 engineer|انجینئر|इंजीनियर|مهندس|Ingenieur|ingénieur|ingeniero|ingegnere|engenheiro|ingenieur|инженер|mühendis|工程师|エンジニア
@@ -93,6 +94,7 @@ breakfast|ناشتہ|नाश्ता|الفطور|Frühstück|petit déjeuner
 game|کھیل|खेल|لعبة|Spiel|jeu|juego|gioco|jogo|spel|игра|oyun|游戏|ゲーム
 music|موسیقی|संगीत|الموسيقى|Musik|musique|música|musica|música|muziek|музыка|müzik|音乐|音楽
 colour/color|رنگ|रंग|لون|Farbe|couleur|color|colore|cor|kleur|цвет|renk|颜色|色
+[word]
 red|لال|लाल|أحمر|rot|rouge|rojo|rosso|vermelho|rood|красный|kırmızı|红色|赤
 blue|نیلا|नीला|أزرق|blau|bleu|azul|blu|azul|blauw|синий|mavi|蓝色|青
 green|ہرا|हरा|أخضر|grün|vert|verde|verde|verde|groen|зелёный|yeşil|绿色|緑

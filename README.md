@@ -47,8 +47,8 @@ A new visitor does not have to wait for a model to translate something basic.
 `scd/phrases.txt` holds greetings, everyday questions, names, animals, fruits
 and places in all 14 languages, plus patterns such as "My name is ..." and
 "Where is ...?". These are answered at once, in every direction, including into
-Japanese. Only other sentences download a model, and basic sentences keep
-working during that download.
+Japanese. Only other sentences need a model, and basic sentences keep
+working while it downloads.
 
 Small differences in typing are ignored: capitals, punctuation, accents,
 articles and common spellings (Mohammed, Muhammad). To add a sentence or a
@@ -56,6 +56,19 @@ name, add a line to `scd/phrases.txt`.
 
 For English to Urdu, the name check also protects listed names inside longer
 sentences while the model translates the rest.
+
+## Words the models get wrong
+
+The small models are weak on single words and short phrases ("this pen" came out
+as "this call"). About 200 common words are therefore listed with checked Urdu,
+and "this/that (one) thing" is answered from the word list into Urdu and Hindi.
+Hindi letters that the Urdu model sometimes leaves in a word are rewritten in
+Urdu. One unknown word is translated with a warning.
+
+## Model download at start
+
+The models for the chosen languages start downloading as soon as the page
+opens, with a progress bar, and the page can be used meanwhile.
 
 ## Language detection for short text
 

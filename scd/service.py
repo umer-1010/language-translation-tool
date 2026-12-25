@@ -1,15 +1,23 @@
 """The application logic: detect the language, then translate."""
 
-from scd.accuracy import for_detection, hide_names, restore_names, tidy
-from scd.guess import best_draft, guess
+from scd.accuracy import (
+    for_detection,
+    hide_names,
+    restore_names,
+    tidy,
+    to_urdu_script,
+)
+from scd.guess import best_draft, guess, known_answer
 from scd.models import (
     DETECTOR,
+    NO_ONLINE_TARGET,
     detect_language,
     is_ready,
     model_steps,
+    start_model,
     translate_sentence,
 )
-from scd.phrasebook import lookup, translate_all
+from scd.phrasebook import translate_all
 from scd.rules import (
     LANGUAGES,
     TranslationError,
@@ -58,7 +66,7 @@ def from_phrasebook(sentences, source, target):
     sources = [source]
     if source == AUTO:
         sources = [name for name in LANGUAGES if name != target]
-    found = translate_all(sentences, sources, target)
+    found = translate_all(sentences, sources, target, known_answer)
     already = source == AUTO and not found
     if already and translate_all(sentences, [target], target):
         raise TranslationError(f"The text is already in {target}.")
@@ -77,14 +85,34 @@ async def translate_with_names(sentence, steps):
 
 
 async def translate_one(sentence, source, target, steps, accurate):
-    """Use the phrasebook if it knows the sentence, else a model."""
-    if accurate:
-        known = lookup(sentence, source, target)
-        if known:
-            return known
-        if (source, target) == ("English", "Urdu"):
-            return await translate_with_names(sentence, steps)
-    return await translate_sentence(sentence, steps)
+    """Use the checked lists if they know the sentence, else a model.
+    Post: an Urdu result has no Hindi letters.
+    """
+    known = accurate and known_answer(sentence, source, target)
+    if known:
+        return known
+    if accurate and (source, target) == ("English", "Urdu"):
+        result = await translate_with_names(sentence, steps)
+    else:
+        result = await translate_sentence(sentence, steps)
+    return to_urdu_script(result) if target == "Urdu" else result
+
+
+def preload(source, target):
+    """Start the downloads that this choice of languages will need, so the
+    model is on its way before the first request.
+    Pre: source is AUTO or a language name, target is a language name.
+    Post: returns the model ids without waiting for them.
+    """
+    wanted = [("text-classification", DETECTOR)] if source == AUTO else []
+    source = "English" if source == AUTO else source
+    code = LANGUAGES[target][0]
+    if source != target and code not in NO_ONLINE_TARGET:
+        steps = model_steps(source, target)
+        wanted += [("translation", model_id) for model_id, _ in steps]
+    for task, model_id in wanted:
+        start_model(task, model_id)
+    return [model_id for _, model_id in wanted]
 
 
 def check_request(text, source, target):
@@ -154,4 +182,6 @@ async def translate_text(text, source, target, accurate=True):
     ]
     translation = " ".join(results)
     assert translation, "postcondition: translation must not be empty"
+    if len(text.split()) == 1:
+        message += "One word alone is often translated wrongly. Try a sentence. "
     return translation, message + f"Translated from {source} to {target}."

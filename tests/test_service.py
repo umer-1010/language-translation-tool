@@ -4,9 +4,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from scd import models
+from scd import models, service
+from scd.accuracy import to_urdu_script
+from scd.guess import known_answer
+from scd.models import DETECTOR
 from scd.rules import LANGUAGES, TranslationError
-from scd.service import AUTO, quick_draft, translate_text
+from scd.service import AUTO, preload, quick_draft, translate_text
 
 
 @pytest.fixture
@@ -271,7 +274,7 @@ def test_a_failed_load_is_not_ready_and_can_be_retried(monkeypatch):
     assert asyncio.run(run()) == (False, {})
 
 
-def test_loading_clears_only_its_own_progress(monkeypatch):
+def test_progress_is_cleared_after_the_last_download(monkeypatch):
     async def pipeline(task, model_id, options):
         return f"{task} {model_id} {options['dtype']}"
 
@@ -287,7 +290,7 @@ def test_loading_clears_only_its_own_progress(monkeypatch):
     monkeypatch.setattr(models, "_downloads", downloads)
 
     assert asyncio.run(models.load_model("translation", "m")) == "translation m q8"
-    assert list(downloads) == [("other", "b.onnx")]
+    assert not downloads
 
 
 def test_short_known_english_does_not_need_the_detector(fake):
@@ -312,3 +315,124 @@ def test_no_draft_after_loading_when_no_detector_was_needed(fake):
         return quick_draft("my brother drinks milk", AUTO, "Urdu")
 
     assert asyncio.run(run()) is None
+
+
+def test_progress_stays_while_another_model_downloads(monkeypatch):
+    async def pipeline(task, model_id, options):
+        return model_id
+
+    async def import_transformers_js(version):
+        return SimpleNamespace(pipeline=pipeline)
+
+    ffi = SimpleNamespace(create_proxy=lambda function: function)
+    library = SimpleNamespace(import_transformers_js=import_transformers_js)
+    monkeypatch.setitem(sys.modules, "pyodide", SimpleNamespace(ffi=ffi))
+    monkeypatch.setitem(sys.modules, "pyodide.ffi", ffi)
+    monkeypatch.setitem(sys.modules, "transformers_js_py", library)
+    downloads = {("m", "a.onnx"): (2, 2), ("other", "b.onnx"): (1, 4)}
+    monkeypatch.setattr(models, "_downloads", downloads)
+    monkeypatch.setattr(models, "_active", {"other"})
+
+    asyncio.run(models.load_model("translation", "m"))
+
+    assert models.download_fraction() == 0.5
+
+
+@pytest.mark.parametrize(
+    ("source", "target", "expected"),
+    [
+        (AUTO, "Urdu", [DETECTOR, "client-onnx-hub/opus-mt-en-inc"]),
+        ("English", "French", ["Xenova/opus-mt-en-fr"]),
+        ("French", "German", ["Xenova/opus-mt-fr-en", "Xenova/opus-mt-en-de"]),
+        ("Urdu", "Urdu", []),
+        (AUTO, "Japanese", [DETECTOR]),
+    ],
+)
+def test_preload_starts_what_the_languages_need(
+    monkeypatch, source, target, expected
+):
+    async def load_model(task, model_id):
+        return model_id
+
+    monkeypatch.setattr(models, "load_model", load_model)
+    monkeypatch.setattr(models, "_loading", {})
+
+    async def run():
+        needed = preload(source, target)
+        loading = models.is_loading(needed)
+        await asyncio.gather(*models._loading.values())
+        return needed, loading
+
+    needed, loading = asyncio.run(run())
+
+    assert needed == expected
+    assert loading == bool(expected)
+    assert models.is_ready(needed)
+
+
+def test_a_failed_download_is_started_again(monkeypatch):
+    calls = []
+
+    async def load_model(task, model_id):
+        calls.append(model_id)
+        if len(calls) == 1:
+            raise OSError("offline")
+        return model_id
+
+    monkeypatch.setattr(models, "load_model", load_model)
+    monkeypatch.setattr(models, "_loading", {})
+
+    async def run():
+        first = models.start_model("translation", "m")
+        await asyncio.gather(first, return_exceptions=True)
+        failed_ready = models.is_ready(["m"])
+        second = models.start_model("translation", "m")
+        third = models.start_model("translation", "m")
+        await second
+        return failed_ready, second is third
+
+    assert asyncio.run(run()) == (False, True)
+    assert calls == ["m", "m"]
+    assert models.is_ready(["m"])
+
+
+@pytest.mark.parametrize(
+    ("sentence", "expected"),
+    [
+        ("this pen", "یہ قلم۔"),
+        ("this one pen", "یہ ایک قلم۔"),
+        ("this dog", "یہ کتا۔"),
+        ("This is a pen.", "یہ ایک قلم ہے۔"),
+        ("chubby", "موٹا تازہ"),
+        ("liar", "جھوٹا"),
+    ],
+)
+def test_words_the_model_gets_wrong_need_no_model(sentence, expected):
+    translation, message = asyncio.run(translate_text(sentence, AUTO, "Urdu"))
+
+    assert translation == expected
+    assert "phrasebook" in message
+
+
+@pytest.mark.parametrize("sentence", ["drink", "this good girl", "this zebra"])
+def test_unsure_phrases_are_left_to_the_model(sentence):
+    assert known_answer(sentence, "English", "Urdu") is None
+
+
+def test_hindi_letters_are_written_in_urdu():
+    assert to_urdu_script("یہ ایک पेन ہے") == "یہ ایک پین ہے"
+    assert to_urdu_script("کتاب के") == "کتاب کے"
+
+
+def test_one_unknown_word_gets_a_warning(monkeypatch):
+    async def translate_sentence(sentence, steps):
+        return "لفظ पेन"
+
+    monkeypatch.setattr(service, "translate_sentence", translate_sentence)
+
+    translation, message = asyncio.run(
+        translate_text("zyzzyva", "English", "Urdu")
+    )
+
+    assert translation == "لفظ پین"
+    assert "often translated wrongly" in message
