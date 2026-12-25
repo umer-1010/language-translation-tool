@@ -57,6 +57,12 @@ name, add a line to `scd/phrases.txt`.
 For English to Urdu, the name check also protects listed names inside longer
 sentences while the model translates the rest.
 
+## Language detection for short text
+
+The detector is often wrong on very short text (it reads "My brother drinks
+milk." as Afrikaans). Text of up to 50 characters made only of known English
+words is taken as English, and mostly known words settle an unclear result.
+
 ## Quick draft while a model loads
 
 A sentence the phrasebook does not know needs a model. If the text has up to 50

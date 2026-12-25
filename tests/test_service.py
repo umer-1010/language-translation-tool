@@ -172,7 +172,7 @@ def test_checks_can_be_turned_off(fake):
 
 def test_unclear_short_english_is_accepted(fake):
     fake["predictions"] = [{"label": "afr_Latn", "score": 0.18}]
-    _, message = translate("my brother is here")
+    _, message = translate("my cousin is here")
     assert "Detected language: English (common English words)" in message
 
 
@@ -290,7 +290,25 @@ def test_loading_clears_only_its_own_progress(monkeypatch):
     assert list(downloads) == [("other", "b.onnx")]
 
 
-def test_known_words_settle_an_unclear_detection(fake):
-    fake["predictions"] = [{"label": "nld_Latn", "score": 0.2}]
-    _, message = translate("my friend eats rice")
+def test_short_known_english_does_not_need_the_detector(fake):
+    fake["predictions"] = [{"label": "afr_Latn", "score": 0.77}]
+    _, message = translate("my brother drinks milk")
+    assert "Detected language: English (all words known)" in message
+    assert models.DETECTOR not in fake["loads"]
+
+
+@pytest.mark.parametrize(
+    "label, score", [("nld_Latn", 0.2), ("afr_Latn", 0.9)]
+)
+def test_mostly_known_words_settle_a_bad_detection(fake, label, score):
+    fake["predictions"] = [{"label": label, "score": score}]
+    _, message = translate("my brother drinks kombucha")
     assert "Detected language: English (known words)" in message
+
+
+def test_no_draft_after_loading_when_no_detector_was_needed(fake):
+    async def run():
+        await translate_text("my brother drinks milk", AUTO, "Urdu")
+        return quick_draft("my brother drinks milk", AUTO, "Urdu")
+
+    assert asyncio.run(run()) is None

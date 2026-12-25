@@ -25,19 +25,30 @@ MOSTLY_KNOWN = 0.75  # share of known words that settles an unclear detection
 SHORT = 50  # longest text that gets a draft while a model is loading
 
 
+def known_english(text, target):
+    """Post: True if the text is short and made only of known English words."""
+    share = best_draft(split_sentences(text), "English", target)[0]
+    return share == 1 and len(text) <= SHORT
+
+
 async def find_source(text, target):
-    """Post: returns a supported language name and how it was found."""
+    """Post: returns a supported language name and how it was found.
+    The detector often mistakes very short English, so known words come first.
+    """
+    if known_english(text, target):
+        return "English", "all words known"
     name, confidence = await detect_language(for_detection(text))
-    if confidence < MIN_CONFIDENCE:
-        if looks_english(text):
-            return "English", "common English words"
-        share, name, _ = best_draft(split_sentences(text), AUTO, target)
-        if share >= MOSTLY_KNOWN:
-            return name, "known words"
+    unclear = confidence < MIN_CONFIDENCE
+    if not unclear and name in LANGUAGES:
+        return name, f"{confidence:.0%}"
+    if unclear and looks_english(text):
+        return "English", "common English words"
+    share, name, _ = best_draft(split_sentences(text), AUTO, target)
+    if share >= MOSTLY_KNOWN:
+        return name, "known words"
+    if unclear:
         raise TranslationError("Language not clear. Please choose it yourself.")
-    if name not in LANGUAGES:
-        raise TranslationError("The detected language is not supported.")
-    return name, f"{confidence:.0%}"
+    raise TranslationError("The detected language is not supported.")
 
 
 def from_phrasebook(sentences, source, target):
@@ -102,7 +113,8 @@ def quick_draft(text, source, target):
     found = guess(sentences, source, target)
     if not found:
         return None
-    needed = [DETECTOR] if source == AUTO else []
+    detects = source == AUTO and not known_english(text, target)
+    needed = [DETECTOR] if detects else []
     source, translation = found
     needed += [model_id for model_id, _ in model_steps(source, target)]
     if is_ready(needed):
