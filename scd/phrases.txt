@@ -1,0 +1,138 @@
+# Built-in phrasebook: answered at once, with no model download.
+# Columns: English|Urdu|Hindi|Arabic|German|French|Spanish|Italian|Portuguese|Dutch|Russian|Turkish|Chinese|Japanese
+# "/" separates other spellings (the first one is shown). "=" means same as English.
+[phrase]
+Hello./hi/hey/hello there/assalam o alaikum/assalamualaikum/salam/aoa|ہیلو۔/السلام علیکم/سلام|नमस्ते।/हैलो|مرحباً./السلام عليكم|Hallo.|Bonjour./salut|Hola.|Ciao./salve|Olá./oi|Hallo./hoi|Здравствуйте./привет|Merhaba./selam|你好。/您好|こんにちは。
+Good morning./gm|صبح بخیر۔|सुप्रभात।|صباح الخير.|Guten Morgen.|Bonjour !|Buenos días.|Buongiorno.|Bom dia.|Goedemorgen.|Доброе утро.|Günaydın.|早上好。|おはようございます。/おはよう
+Good afternoon.|دوپہر بخیر۔|नमस्कार।|طاب يومك.|Guten Tag.|Bon après-midi.|Buenas tardes.|Buon pomeriggio.|Boa tarde.|Goedemiddag.|Добрый день.|Tünaydın.|下午好。|こんにちは。
+Good evening.|شام بخیر۔|शुभ संध्या।|مساء الخير.|Guten Abend.|Bonsoir.|Buenas tardes.|Buonasera.|Boa noite.|Goedenavond.|Добрый вечер.|İyi akşamlar.|晚上好。|こんばんは。
+Good night.|شب بخیر۔|शुभ रात्रि।|تصبح على خير.|Gute Nacht.|Bonne nuit.|Buenas noches.|Buonanotte.|Boa noite.|Goedenacht./welterusten|Спокойной ночи.|İyi geceler.|晚安。|おやすみなさい。/おやすみ
+Goodbye./bye/good bye|خدا حافظ۔/اللہ حافظ|अलविदा।|مع السلامة./وداعاً|Auf Wiedersehen./tschüss|Au revoir.|Adiós.|Arrivederci.|Adeus./tchau|Tot ziens./doei|До свидания./пока|Hoşça kal./güle güle|再见。|さようなら。
+How are you?/how are you doing/how r u/how are u/how r you|آپ کیسے ہیں؟/آپ کیسی ہیں/تم کیسے ہو|आप कैसे हैं?/आप कैसी हैं/तुम कैसे हो|كيف حالك؟|Wie geht es dir?/wie geht es Ihnen/wie gehts|Comment allez-vous ?/comment ça va/ça va|¿Cómo estás?/cómo está usted/qué tal|Come stai?/come va|Como você está?/como vai/tudo bem|Hoe gaat het?/hoe gaat het met je|Как дела?/как вы|Nasılsın?/nasılsınız|你好吗？|お元気ですか？/元気ですか
+I am fine./I'm fine/fine/I am good/I'm good|میں ٹھیک ہوں۔|मैं ठीक हूँ।|أنا بخير.|Mir geht es gut.|Je vais bien.|Estoy bien.|Sto bene.|Estou bem.|Het gaat goed.|У меня всё хорошо.|İyiyim.|我很好。|元気です。
+Thank you./thanks/thankyou/thank u|شکریہ۔|धन्यवाद।/शुक्रिया|شكراً.|Danke./danke schön|Merci.|Gracias.|Grazie.|Obrigado./obrigada|Dank je./dank u|Спасибо.|Teşekkür ederim./teşekkürler|谢谢。|ありがとうございます。/ありがとう
+Thank you very much./thanks a lot|بہت شکریہ۔|बहुत धन्यवाद।|شكراً جزيلاً.|Vielen Dank.|Merci beaucoup.|Muchas gracias.|Grazie mille.|Muito obrigado.|Heel erg bedankt./dank je wel|Большое спасибо.|Çok teşekkür ederim.|非常感谢。|どうもありがとうございます。
+You are welcome./you're welcome/your welcome|کوئی بات نہیں۔|आपका स्वागत है।|عفواً.|Gern geschehen./bitte schön|De rien.|De nada.|Prego.|De nada.|Graag gedaan.|Пожалуйста.|Rica ederim.|不客气。|どういたしまして。
+Please.|براہ کرم۔/مہربانی|कृपया।|من فضلك.|Bitte.|S'il vous plaît.|Por favor.|Per favore.|Por favor.|Alsjeblieft.|Пожалуйста.|Lütfen.|请。|お願いします。
+Sorry./I am sorry/I'm sorry|معاف کیجیے۔|माफ़ कीजिए।|آسف.|Es tut mir leid./entschuldigung|Désolé.|Lo siento.|Mi dispiace./scusa|Desculpe.|Het spijt me./sorry|Извините.|Özür dilerim.|对不起。|ごめんなさい。
+Yes.|جی ہاں۔/ہاں|हाँ।|نعم.|Ja.|Oui.|Sí.|Sì.|Sim.|Ja.|Да.|Evet.|是的。/是|はい。
+No.|نہیں۔|नहीं।|لا.|Nein.|Non.|No.|No.|Não.|Nee.|Нет.|Hayır.|不是。/不|いいえ。
+Welcome.|خوش آمدید۔|स्वागत है।|أهلاً وسهلاً.|Willkommen.|Bienvenue.|Bienvenido.|Benvenuto.|Bem-vindo.|Welkom.|Добро пожаловать.|Hoş geldiniz.|欢迎。|ようこそ。
+What is your name?/what's your name/whats your name/your name/what is ur name/whats ur name|آپ کا نام کیا ہے؟/تمہارا نام کیا ہے|आपका नाम क्या है?/तुम्हारा नाम क्या है|ما اسمك؟|Wie heißt du?/wie heißen Sie/wie ist dein Name|Comment vous appelez-vous ?/comment tu t'appelles/quel est votre nom|¿Cómo te llamas?/cuál es tu nombre|Come ti chiami?/qual è il tuo nome|Qual é o seu nome?/como você se chama|Hoe heet je?/wat is je naam|Как вас зовут?/как тебя зовут|Adın ne?/adınız ne|你叫什么名字？|お名前は何ですか？/名前は何ですか
+Nice to meet you.|آپ سے مل کر خوشی ہوئی۔|आपसे मिलकर खुशी हुई।|تشرفت بلقائك.|Freut mich.|Enchanté.|Mucho gusto./encantado|Piacere di conoscerti./piacere|Prazer em conhecê-lo./muito prazer|Aangenaam./leuk je te ontmoeten|Приятно познакомиться.|Tanıştığıma memnun oldum.|很高兴认识你。|はじめまして。
+Where are you from?|آپ کہاں سے ہیں؟|आप कहाँ से हैं?|من أين أنت؟|Woher kommst du?/woher kommen Sie|D'où venez-vous ?/tu viens d'où|¿De dónde eres?|Di dove sei?|De onde você é?|Waar kom je vandaan?|Откуда вы?/откуда ты|Nerelisin?/nerelisiniz|你是哪里人？/你从哪里来|ご出身はどちらですか？/どこから来ましたか
+Where do you live?|آپ کہاں رہتے ہیں؟|आप कहाँ रहते हैं?|أين تسكن؟|Wo wohnst du?/wo wohnen Sie|Où habitez-vous ?/tu habites où|¿Dónde vives?|Dove abiti?/dove vivi|Onde você mora?|Waar woon je?|Где вы живёте?/где ты живёшь|Nerede yaşıyorsun?/nerede oturuyorsun|你住在哪里？|どこに住んでいますか？
+How old are you?|آپ کی عمر کتنی ہے؟|आपकी उम्र क्या है?|كم عمرك؟|Wie alt bist du?/wie alt sind Sie|Quel âge avez-vous ?/tu as quel âge|¿Cuántos años tienes?|Quanti anni hai?|Quantos anos você tem?|Hoe oud ben je?|Сколько вам лет?/сколько тебе лет|Kaç yaşındasın?|你多大了？/你几岁|何歳ですか？/おいくつですか
+What time is it?/what is the time/what's the time/time please|کیا وقت ہوا ہے؟/ٹائم کیا ہوا ہے|क्या समय हुआ है?/कितने बजे हैं|كم الساعة؟|Wie spät ist es?/wie viel Uhr ist es|Quelle heure est-il ?|¿Qué hora es?|Che ora è?/che ore sono|Que horas são?|Hoe laat is het?|Который час?/сколько времени|Saat kaç?|现在几点了？/几点了|今何時ですか？/何時ですか
+What is this?/what's this/whats this|یہ کیا ہے؟|यह क्या है?|ما هذا؟|Was ist das?|Qu'est-ce que c'est ?|¿Qué es esto?|Che cos'è questo?/cos'è questo|O que é isto?|Wat is dit?|Что это?|Bu ne?|这是什么？|これは何ですか？
+How much is this?/how much does this cost/how much is it/what is the price|یہ کتنے کا ہے؟/اس کی قیمت کیا ہے|यह कितने का है?/इसकी कीमत क्या है|بكم هذا؟|Wie viel kostet das?|Combien ça coûte ?/c'est combien|¿Cuánto cuesta?/cuánto es|Quanto costa?|Quanto custa?|Hoeveel kost dit?|Сколько это стоит?|Bu ne kadar?|这个多少钱？/多少钱|これはいくらですか？/いくらですか
+I do not understand./I don't understand|مجھے سمجھ نہیں آئی۔/میں نہیں سمجھا|मुझे समझ नहीं आया।/मैं नहीं समझा|لا أفهم.|Ich verstehe nicht.|Je ne comprends pas.|No entiendo.|Non capisco.|Não entendo.|Ik begrijp het niet.|Я не понимаю.|Anlamıyorum.|我不明白。/我不懂|わかりません。
+Do you speak English?|کیا آپ انگریزی بولتے ہیں؟|क्या आप अंग्रेज़ी बोलते हैं?|هل تتحدث الإنجليزية؟|Sprichst du Englisch?/sprechen Sie Englisch|Parlez-vous anglais ?|¿Hablas inglés?|Parli inglese?|Você fala inglês?|Spreek je Engels?|Вы говорите по-английски?|İngilizce biliyor musun?|你会说英语吗？|英語を話せますか？
+I need help./help me/help/please help me|مجھے مدد چاہیے۔/میری مدد کریں|मुझे मदद चाहिए।/मेरी मदद करें|أحتاج إلى مساعدة./ساعدني|Ich brauche Hilfe./hilfe|J'ai besoin d'aide./aidez-moi|Necesito ayuda./ayúdame|Ho bisogno di aiuto./aiuto|Preciso de ajuda./socorro|Ik heb hulp nodig./help|Мне нужна помощь./помогите|Yardıma ihtiyacım var./imdat|我需要帮助。/救命|助けてください。
+I am hungry./I'm hungry|مجھے بھوک لگی ہے۔|मुझे भूख लगी है।|أشعر بالجوع./أنا جائع|Ich habe Hunger.|J'ai faim.|Tengo hambre.|Ho fame.|Estou com fome.|Ik heb honger.|Я хочу есть.|Acıktım./açım|我饿了。|お腹が空きました。
+I am thirsty./I'm thirsty|مجھے پیاس لگی ہے۔|मुझे प्यास लगी है।|أشعر بالعطش./أنا عطشان|Ich habe Durst.|J'ai soif.|Tengo sed.|Ho sete.|Estou com sede.|Ik heb dorst.|Я хочу пить.|Susadım.|我渴了。|喉が渇きました。
+I love you.|مجھے آپ سے محبت ہے۔|मैं आपसे प्यार करता हूँ।|أنا أحبك.|Ich liebe dich.|Je t'aime.|Te quiero./te amo|Ti amo.|Eu te amo.|Ik hou van jou.|Я люблю тебя.|Seni seviyorum.|我爱你。|愛しています。
+Good luck.|اللہ کرے کامیاب ہوں۔/گڈ لک|शुभकामनाएँ।|حظاً سعيداً.|Viel Glück.|Bonne chance.|Buena suerte.|Buona fortuna.|Boa sorte.|Veel succes.|Удачи.|İyi şanslar./bol şans|祝你好运。|頑張ってください。
+Happy birthday.|سالگرہ مبارک۔|जन्मदिन मुबारक।|عيد ميلاد سعيد.|Alles Gute zum Geburtstag.|Joyeux anniversaire.|Feliz cumpleaños.|Buon compleanno.|Feliz aniversário.|Gefeliciteerd met je verjaardag.|С днём рождения.|Doğum günün kutlu olsun.|生日快乐。|お誕生日おめでとうございます。
+Congratulations.|مبارک ہو۔|बधाई हो।|مبروك./تهانينا|Herzlichen Glückwunsch.|Félicitations.|Felicidades.|Congratulazioni./auguri|Parabéns.|Gefeliciteerd.|Поздравляю.|Tebrikler.|恭喜。|おめでとうございます。
+See you tomorrow.|کل ملتے ہیں۔|कल मिलते हैं।|أراك غداً.|Bis morgen.|À demain.|Hasta mañana.|A domani.|Até amanhã.|Tot morgen.|До завтра.|Yarın görüşürüz.|明天见。|また明日。
+See you later./see you|پھر ملیں گے۔|फिर मिलेंगे।|أراك لاحقاً.|Bis später.|À plus tard.|Hasta luego.|A dopo.|Até logo.|Tot later.|Увидимся.|Sonra görüşürüz.|回头见。|またね。
+Have a nice day.|آپ کا دن اچھا گزرے۔|आपका दिन शुभ हो।|أتمنى لك يوماً سعيداً.|Schönen Tag noch.|Bonne journée.|Que tengas un buen día.|Buona giornata.|Tenha um bom dia.|Fijne dag.|Хорошего дня.|İyi günler.|祝你今天愉快。|良い一日を。
+What are you doing?|آپ کیا کر رہے ہیں؟|आप क्या कर रहे हैं?|ماذا تفعل؟|Was machst du?|Que faites-vous ?/qu'est-ce que tu fais|¿Qué estás haciendo?/qué haces|Che cosa fai?/cosa stai facendo|O que você está fazendo?|Wat ben je aan het doen?/wat doe je|Что вы делаете?/что ты делаешь|Ne yapıyorsun?|你在做什么？/你在干什么|何をしていますか？
+I am a student./I'm a student|میں ایک طالب علم ہوں۔|मैं एक छात्र हूँ।|أنا طالب.|Ich bin Student.|Je suis étudiant.|Soy estudiante.|Sono uno studente.|Eu sou estudante.|Ik ben student.|Я студент.|Ben öğrenciyim.|我是学生。|私は学生です。
+I am from Pakistan.|میں پاکستان سے ہوں۔|मैं पाकिस्तान से हूँ।|أنا من باكستان.|Ich komme aus Pakistan.|Je viens du Pakistan.|Soy de Pakistán.|Vengo dal Pakistan.|Eu sou do Paquistão.|Ik kom uit Pakistan.|Я из Пакистана.|Pakistanlıyım.|我来自巴基斯坦。|パキスタン出身です。
+I live in Pakistan.|میں پاکستان میں رہتا ہوں۔|मैं पाकिस्तान में रहता हूँ।|أسكن في باكستان.|Ich wohne in Pakistan.|J'habite au Pakistan.|Vivo en Pakistán.|Vivo in Pakistan.|Eu moro no Paquistão.|Ik woon in Pakistan.|Я живу в Пакистане.|Pakistan'da yaşıyorum.|我住在巴基斯坦。|パキスタンに住んでいます。
+I love Pakistan.|مجھے پاکستان سے محبت ہے۔|मुझे पाकिस्तान से प्यार है।|أنا أحب باكستان.|Ich liebe Pakistan.|J'aime le Pakistan.|Amo Pakistán.|Amo il Pakistan.|Eu amo o Paquistão.|Ik hou van Pakistan.|Я люблю Пакистан.|Pakistan'ı seviyorum.|我爱巴基斯坦。|パキスタンが大好きです。
+[name]
+Umer/Umar/Omer|عمر|उमर|عمر|=|=|=|=|=|=|Умар|=|乌默尔|ウマル
+Iqbal/Ikbal|اقبال|इक़बाल/इकबाल|إقبال|=|=|=|=|=|=|Икбал|=|伊克巴尔|イクバール
+Abdullah/Abdulla|عبداللہ|अब्दुल्लाह/अब्दुल्ला|عبدالله/عبد الله|=|=|=|=|=|=|Абдулла|=|阿卜杜拉|アブドゥッラー/アブドラ
+Malik|ملک|मलिक|مالك|=|=|=|=|=|=|Малик|=|马利克|マリク
+Tahir|طاہر|ताहिर|طاهر|=|=|=|=|=|=|Тахир|=|塔希尔|タヒル
+Murad/Muraad|مراد|मुराद|مراد|=|=|=|=|=|=|Мурад|=|穆拉德|ムラド
+Kamran/Kamraan|کامران|कामरान|كامران|=|=|=|=|=|=|Камран|=|卡姆兰|カムラン
+Bilal/Bilaal|بلال|बिलाल|بلال|=|=|=|=|=|=|Билал|=|比拉勒|ビラル
+Khan|خان|ख़ान/खान|خان|=|=|=|=|=|=|Хан|=|汗|カーン
+Muhammad/Mohammad/Mohammed/Muhammed|محمد|मुहम्मद/मोहम्मद|محمد|=|=|=|=|=|=|Мухаммад|=|穆罕默德|ムハンマド
+Dawood/Daud/Dawud|داؤد|दाऊद|داود/داؤد|=|=|=|=|=|=|Дауд|=|达乌德|ダウード
+Aliyan/Alyan/Aliyaan|علیان|अलयान|عليان|=|=|=|=|=|=|Алиян|=|阿利扬|アリヤン
+Haris/Harris|حارث|हारिस|حارث|=|=|=|=|=|=|Харис|=|哈里斯|ハリス
+Adan/Aadan|عدن|अदन|عدن|=|=|=|=|=|=|Адан|=|阿丹|アダン
+Atif/Aatif|عاطف|आतिफ़/आतिफ|عاطف|=|=|=|=|=|=|Атиф|=|阿提夫|アーティフ
+Abdul Hadi/Abdulhadi|عبدالہادی|अब्दुल हादी|عبدالهادي/عبد الهادي|=|=|=|=|=|=|Абдул Хади|=|阿卜杜勒哈迪|アブドゥル・ハーディ
+[city]
+Lahore|لاہور|लाहौर|لاهور|=|=|=|=|=|=|Лахор|Lahor|拉合尔|ラホール
+Karachi|کراچی|कराची|كراتشي|Karatschi/Karachi|=|=|=|=|=|Карачи|Karaçi|卡拉奇|カラチ
+Islamabad|اسلام آباد|इस्लामाबाद|إسلام آباد|=|=|=|=|=|=|Исламабад|İslamabad|伊斯兰堡|イスラマバード
+[country]
+Pakistan|پاکستان|पाकिस्तान|باكستان|=|=|Pakistán|=|Paquistão|=|Пакистан|=|巴基斯坦|パキスタン
+[place]
+the school|اسکول|स्कूल|المدرسة|die Schule|l'école|la escuela|la scuola|a escola|de school|школа|okul|学校|学校
+the library|لائبریری|पुस्तकालय/लाइब्रेरी|المكتبة|die Bibliothek|la bibliothèque|la biblioteca|la biblioteca|a biblioteca|de bibliotheek|библиотека|kütüphane|图书馆|図書館
+the hospital|ہسپتال|अस्पताल|المستشفى|das Krankenhaus|l'hôpital|el hospital|l'ospedale|o hospital|het ziekenhuis|больница|hastane|医院|病院
+the market|بازار|बाज़ार|السوق|der Markt|le marché|el mercado|il mercato|o mercado|de markt|рынок|pazar|市场|市場
+the bank|بینک|बैंक|البنك|die Bank|la banque|el banco|la banca|o banco|de bank|банк|banka|银行|銀行
+the mosque|مسجد|मस्जिद|المسجد|die Moschee|la mosquée|la mezquita|la moschea|a mesquita|de moskee|мечеть|cami|清真寺|モスク
+the station|اسٹیشن|स्टेशन|المحطة|der Bahnhof|la gare|la estación|la stazione|a estação|het station|вокзал|tren garı|车站|駅
+the airport|ہوائی اڈا/ایئرپورٹ|हवाई अड्डा|المطار|der Flughafen|l'aéroport|el aeropuerto|l'aeroporto|o aeroporto|de luchthaven|аэропорт|havalimanı|机场|空港
+the washroom/the toilet/the bathroom|واش روم/غسل خانہ|शौचालय|الحمام|die Toilette|les toilettes|el baño|il bagno|o banheiro|het toilet|туалет|tuvalet|洗手间/厕所|トイレ
+[animal]
+a dog|کتا|कुत्ता|كلب|ein Hund|un chien|un perro|un cane|um cachorro|een hond|собака|bir köpek|一只狗/一条狗|犬
+a cat|بلی|बिल्ली|قط/قطة|eine Katze|un chat|un gato|un gatto|um gato|een kat|кошка|bir kedi|一只猫|猫
+a cow|گائے|गाय|بقرة|eine Kuh|une vache|una vaca|una mucca|uma vaca|een koe|корова|bir inek|一头牛|牛
+a horse|گھوڑا|घोड़ा|حصان|ein Pferd|un cheval|un caballo|un cavallo|um cavalo|een paard|лошадь|bir at|一匹马|馬
+a goat|بکری|बकरी|ماعز|eine Ziege|une chèvre|una cabra|una capra|uma cabra|een geit|коза|bir keçi|一只山羊|ヤギ
+a sheep|بھیڑ|भेड़|خروف|ein Schaf|un mouton|una oveja|una pecora|uma ovelha|een schaap|овца|bir koyun|一只绵羊|羊
+a camel|اونٹ|ऊँट|جمل|ein Kamel|un chameau|un camello|un cammello|um camelo|een kameel|верблюд|bir deve|一头骆驼|ラクダ
+a lion|شیر|शेर|أسد|ein Löwe|un lion|un león|un leone|um leão|een leeuw|лев|bir aslan|一头狮子|ライオン
+a tiger|چیتا/ببر شیر|बाघ|نمر|ein Tiger|un tigre|un tigre|una tigre|um tigre|een tijger|тигр|bir kaplan|一只老虎|虎/トラ
+an elephant|ہاتھی|हाथी|فيل|ein Elefant|un éléphant|un elefante|un elefante|um elefante|een olifant|слон|bir fil|一头大象|象/ゾウ
+a monkey|بندر|बंदर|قرد|ein Affe|un singe|un mono|una scimmia|um macaco|een aap|обезьяна|bir maymun|一只猴子|猿/サル
+a rabbit|خرگوش|खरगोश|أرنب|ein Kaninchen|un lapin|un conejo|un coniglio|um coelho|een konijn|кролик|bir tavşan|一只兔子|ウサギ
+a bird|پرندہ|पक्षी|طائر|ein Vogel|un oiseau|un pájaro|un uccello|um pássaro|een vogel|птица|bir kuş|一只鸟|鳥
+a fish|مچھلی|मछली|سمكة|ein Fisch|un poisson|un pez|un pesce|um peixe|een vis|рыба|bir balık|一条鱼|魚
+a donkey|گدھا|गधा|حمار|ein Esel|un âne|un burro|un asino|um burro|een ezel|осёл|bir eşek|一头驴|ロバ
+[fruit]
+an apple|سیب|सेब|تفاحة|ein Apfel|une pomme|una manzana|una mela|uma maçã|een appel|яблоко|bir elma|一个苹果|りんご
+a banana|کیلا|केला|موزة|eine Banane|une banane|un plátano|una banana|uma banana|een banaan|банан|bir muz|一根香蕉|バナナ
+a mango|آم|आम|مانجو|eine Mango|une mangue|un mango|un mango|uma manga|een mango|манго|bir mango|一个芒果|マンゴー
+an orange|سنگترہ/مالٹا|संतरा|برتقالة|eine Orange|une orange|una naranja|un'arancia|uma laranja|een sinaasappel|апельсин|bir portakal|一个橙子|オレンジ
+grapes|انگور|अंगूर|عنب|Trauben|des raisins|uvas|dell'uva|uvas|druiven|виноград|üzüm|葡萄|ぶどう
+a watermelon|تربوز|तरबूज|بطيخة|eine Wassermelone|une pastèque|una sandía|un'anguria|uma melancia|een watermeloen|арбуз|bir karpuz|一个西瓜|すいか
+a peach|آڑو|आड़ू|خوخة|ein Pfirsich|une pêche|un melocotón|una pesca|um pêssego|een perzik|персик|bir şeftali|一个桃子|桃
+a pomegranate|انار|अनार|رمانة|ein Granatapfel|une grenade|una granada|una melagrana|uma romã|een granaatappel|гранат|bir nar|一个石榴|ざくろ
+a strawberry|اسٹرابیری|स्ट्रॉबेरी|فراولة|eine Erdbeere|une fraise|una fresa|una fragola|um morango|een aardbei|клубника|bir çilek|一个草莓|いちご
+a pineapple|انناس|अनानास|أناناس|eine Ananas|un ananas|una piña|un ananas|um abacaxi|een ananas|ананас|bir ananas|一个菠萝|パイナップル
+[likes]
+apples|سیب|सेब|التفاح|Äpfel|les pommes|las manzanas|le mele|maçãs|appels|яблоки|elma|苹果|りんご
+bananas|کیلے|केले|الموز|Bananen|les bananes|los plátanos|le banane|bananas|bananen|бананы|muz|香蕉|バナナ
+mangoes/mangos|آم|आम|المانجو|Mangos|les mangues|los mangos|i mango|mangas|mango's|манго|mango|芒果|マンゴー
+oranges|سنگترے|संतरे|البرتقال|Orangen|les oranges|las naranjas|le arance|laranjas|sinaasappels|апельсины|portakal|橙子|オレンジ
+grapes|انگور|अंगूर|العنب|Trauben|les raisins|las uvas|le uve|uvas|druiven|виноград|üzüm|葡萄|ぶどう
+watermelons/watermelon|تربوز|तरबूज|البطيخ|Wassermelonen|les pastèques|las sandías|le angurie|melancias|watermeloenen|арбузы|karpuz|西瓜|すいか
+peaches|آڑو|आड़ू|الخوخ|Pfirsiche|les pêches|los melocotones|le pesche|pêssegos|perziken|персики|şeftali|桃子|桃
+pomegranates|انار|अनार|الرمان|Granatäpfel|les grenades|las granadas|le melagrane|romãs|granaatappels|гранаты|nar|石榴|ざくろ
+strawberries|اسٹرابیری|स्ट्रॉबेरी|الفراولة|Erdbeeren|les fraises|las fresas|le fragole|morangos|aardbeien|клубнику|çilek|草莓|いちご
+pineapples|انناس|अनानास|الأناناس|Ananas|les ananas|las piñas|gli ananas|abacaxis|ananassen|ананасы|ananas|菠萝|パイナップル
+dogs|کتے|कुत्ते|الكلاب|Hunde|les chiens|los perros|i cani|cachorros|honden|собак|köpekleri|狗|犬
+cats|بلیاں|बिल्लियाँ|القطط|Katzen|les chats|los gatos|i gatti|gatos|katten|кошек|kedileri|猫|猫
+horses|گھوڑے|घोड़े|الخيول|Pferde|les chevaux|los caballos|i cavalli|cavalos|paarden|лошадей|atları|马|馬
+birds|پرندے|पक्षी|الطيور|Vögel|les oiseaux|los pájaros|gli uccelli|pássaros|vogels|птиц|kuşları|鸟|鳥
+[say name]
+My name is {}./my name's {}|میرا نام {} ہے۔|मेरा नाम {} है।|اسمي {}.|Ich heiße {}./mein Name ist {}|Je m'appelle {}./mon nom est {}|Me llamo {}./mi nombre es {}|Mi chiamo {}./il mio nome è {}|Meu nome é {}./eu me chamo {}|Ik heet {}./mijn naam is {}|Меня зовут {}.|Benim adım {}./adım {}|我叫{}。/我的名字是{}|私の名前は{}です。/名前は{}です
+I am {}./I'm {}|میں {} ہوں۔|मैं {} हूँ।|أنا {}.|Ich bin {}.|Je suis {}.|Soy {}./yo soy {}|Sono {}./io sono {}|Eu sou {}./sou {}|Ik ben {}.|Я {}.|Ben {}.|我是{}。|私は{}です。
+His name is {}.|اس کا نام {} ہے۔|उसका नाम {} है।|اسمه {}.|Er heißt {}./sein Name ist {}|Il s'appelle {}.|Él se llama {}./su nombre es {}|Lui si chiama {}./si chiama {}|O nome dele é {}.|Hij heet {}.|Его зовут {}.|Onun adı {}.|他叫{}。|彼の名前は{}です。
+Her name is {}.|اس لڑکی کا نام {} ہے۔|उस लड़की का नाम {} है।|اسمها {}.|Sie heißt {}./ihr Name ist {}|Elle s'appelle {}.|Ella se llama {}.|Lei si chiama {}.|O nome dela é {}.|Zij heet {}.|Её зовут {}.|O kızın adı {}.|她叫{}。|彼女の名前は{}です。
+{} is my friend.|{} میرا دوست ہے۔|{} मेरा दोस्त है।|{} صديقي.|{} ist mein Freund.|{} est mon ami.|{} es mi amigo.|{} è mio amico.|{} é meu amigo.|{} is mijn vriend.|{} — мой друг.|{} benim arkadaşım.|{}是我的朋友。|{}は私の友達です。
+This is {}.|یہ {} ہے۔|यह {} है।|هذا {}.|Das ist {}.|C'est {}./voici {}|Este es {}./esto es {}|Questo è {}.|Este é {}.|Dit is {}.|Это {}.|Bu {}.|这是{}。|こちらは{}です。
+[say animal]
+This is {}./it is {}|یہ {} ہے۔|यह {} है।|هذا {}.|Das ist {}./es ist {}|C'est {}.|Esto es {}./es {}|Questo è {}./è {}|Isto é {}./é {}|Dit is {}./het is {}|Это {}.|Bu {}.|这是{}。|これは{}です。
+[say fruit]
+This is {}./it is {}|یہ {} ہے۔|यह {} है।|هذا {}.|Das ist {}./es ist {}|C'est {}./ce sont {}|Esto es {}./es {}|Questo è {}./è {}|Isto é {}./é {}|Dit is {}./het is {}|Это {}.|Bu {}.|这是{}。|これは{}です。
+[say likes]
+I like {}./I love {}|مجھے {} پسند ہیں۔/مجھے {} پسند ہے|मुझे {} पसंद हैं।/मुझे {} पसंद है|أنا أحب {}./أحب {}|Ich mag {}.|J'aime {}.|Me gustan {}.|Mi piacciono {}.|Eu gosto de {}./gosto de {}|Ik hou van {}.|Я люблю {}.|{} severim./{} seviyorum|我喜欢{}。|{}が好きです。/私は{}が好きです
+[say place]
+Where is {}?|{} کہاں ہے؟|{} कहाँ है?|أين {}؟|Wo ist {}?|Où est {} ?/où sont {}|¿Dónde está {}?|Dov'è {}?|Onde fica {}?/onde está {}|Waar is {}?|Где {}?|{} nerede?|{}在哪里？/{}在哪儿|{}はどこですか？
+[say city]
+I live in {}.|میں {} میں رہتا ہوں۔/میں {} میں رہتی ہوں|मैं {} में रहता हूँ।/मैं {} में रहती हूँ|أسكن في {}./أعيش في {}|Ich wohne in {}./ich lebe in {}|J'habite à {}.|Vivo en {}.|Vivo a {}./abito a {}|Eu moro em {}./moro em {}|Ik woon in {}.|Я живу в городе {}./я живу в {}|{} şehrinde yaşıyorum.|我住在{}。|{}に住んでいます。
+I am from {}./I'm from {}|میں {} سے ہوں۔|मैं {} से हूँ।|أنا من {}.|Ich komme aus {}.|Je viens de {}.|Soy de {}.|Sono di {}./vengo da {}|Eu sou de {}./sou de {}|Ik kom uit {}.|Я из города {}./я из {}|Memleketim {}.|我来自{}。|{}出身です。
