@@ -72,15 +72,30 @@ async def translate_one(sentence, source, target, steps, accurate):
     return await translate_sentence(sentence, steps)
 
 
-def quick_draft(text, source, target):
-    """Post: (translation, message) to show while models load, or None if the
-    text is long, the models are ready or no word of it is known.
+def check_request(text, source, target):
+    """Pre: any values.
+    Post: returns clean text, and both language names are supported.
+    Raises TranslationError otherwise.
     """
     text = clean_text(text)
     check_language(target)
-    if len(text) > SHORT or source == target or from_phrasebook(split_sentences(text), source, target):
+    if source != AUTO:
+        check_language(source)
+    return text
+
+
+def quick_draft(text, source, target):
+    """Post: (translation, message) to show while models load, or None if the
+    text is long, the models are ready or no word of it is known.
+    Raises TranslationError for bad input.
+    """
+    text = check_request(text, source, target)
+    sentences = split_sentences(text)
+    if len(text) > SHORT or source == target:
         return None
-    found = guess(split_sentences(text), source, target)
+    if from_phrasebook(sentences, source, target):
+        return None
+    found = guess(sentences, source, target)
     if not found:
         return None
     needed = [DETECTOR] if source == AUTO else []
@@ -88,6 +103,7 @@ def quick_draft(text, source, target):
     needed += [model_id for model_id, _ in model_steps(source, target)]
     if is_ready(needed):
         return None
+    assert translation, "postcondition: draft must not be empty"
     return translation, (
         "This may be inaccurate because the model is still being downloaded. "
         f"It is a quick draft from {source} to {target}."
@@ -99,10 +115,7 @@ async def translate_text(text, source, target, accurate=True):
     Post: returns (translation, message) with a non-empty translation.
     Raises TranslationError for bad input or a model failure.
     """
-    text = clean_text(text)
-    check_language(target)
-    if source != AUTO:
-        check_language(source)
+    text = check_request(text, source, target)
     sentences = split_sentences(text)
     if accurate:
         found = from_phrasebook(sentences, source, target)

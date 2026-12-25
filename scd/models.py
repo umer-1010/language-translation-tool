@@ -70,7 +70,10 @@ async def get_model(task, model_id):
 def is_ready(model_ids):
     """Post: True if all these models are already loaded."""
     tasks = [_loading.get(model_id) for model_id in model_ids]
-    return all(task and task.done() and not task.exception() for task in tasks)
+    return all(
+        task and task.done() and not task.cancelled() and not task.exception()
+        for task in tasks
+    )
 
 
 async def run_model(task, model_id, text, options):

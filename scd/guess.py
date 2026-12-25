@@ -6,6 +6,7 @@ from scd.phrasebook import (
     NO_SPACES,
     ROWS,
     build_index,
+    join,
     load,
     lookup,
     normalise,
@@ -38,12 +39,11 @@ def match_words(sentence, source):
     Post: a list of (piece, found) where found is None for unknown words.
     """
     text = normalise(sentence)
-    joiner = "" if source in NO_SPACES else " "
     units = list(text) if source in NO_SPACES else text.split()
     pieces, start = [], 0
     while start < len(units):
         for end in range(len(units), start, -1):
-            piece = joiner.join(units[start:end])
+            piece = join(units[start:end], source)
             found = find(piece, WORDS[source])
             if found or end == start + 1:
                 pieces.append((piece, found))
@@ -68,40 +68,67 @@ def reorder(pieces, target):
     return ordered + waiting + verbs
 
 
-def draft_sentence(sentence, source, target):
-    """Post: (share of known pieces, draft). Unknown words stay as they are."""
-    remembered = find(normalise(sentence), MEMORY[source])
-    if not remembered:
+def recall(sentence, source, target):
+    """Post: the whole sentence if it is already known, else None.
+    Checked sentences come before the saved answers of the models.
+    """
+    known = lookup(sentence, source, target)
+    if known:
+        return known
+    saved = find(normalise(sentence), MEMORY[source])
+    if not saved:
         english = lookup(sentence, source, "English")
-        remembered = english and find(normalise(english), MEMORY["English"])
-    if remembered and remembered[1][target][0]:
-        return 1.0, remembered[1][target][0]
+        saved = english and find(normalise(english), MEMORY["English"])
+    return saved[1][target][0] if saved else None
+
+
+def end_mark(sentence, target):
+    """Post: the question mark or full stop of the target language."""
+    if sentence.rstrip().endswith(("?", "؟", "？")):
+        return QUESTION_MARK.get(target, "?")
+    return FULL_STOP.get(target, ".")
+
+
+def word_by_word(sentence, source, target):
+    """Post: (share of known pieces, draft). Unknown words stay as they are.
+    The share is 0 when there is nothing to show.
+    """
     pieces = match_words(sentence, source)
     translated = [
         (found[0], found[1][target][0]) if found else ("", piece)
         for piece, found in pieces
     ]
-    known = sum(found is not None for _, found in pieces)
     words = [word for _, word in reorder(translated, target) if word]
-    text = ("" if target in NO_SPACES else " ").join(words)
-    mark = QUESTION_MARK.get(target, "?")
-    if not sentence.rstrip().endswith(("?", "؟", "？")):
-        mark = FULL_STOP.get(target, ".")
-    return known / max(len(pieces), 1), text[:1].upper() + text[1:] + mark
+    if not words:
+        return 0.0, sentence
+    share = sum(found is not None for _, found in pieces) / len(pieces)
+    text = join(words, target)
+    return share, text[:1].upper() + text[1:] + end_mark(sentence, target)
+
+
+def draft_text(sentences, source, target):
+    """Pre: at least one sentence.
+    Post: (average share of known pieces, draft of all sentences).
+    """
+    shares, drafts = [], []
+    for sentence in sentences:
+        known = recall(sentence, source, target)
+        share, draft = (1.0, known) if known else word_by_word(sentence, source, target)
+        shares.append(share)
+        drafts.append(draft)
+    return sum(shares) / len(shares), join(drafts, target)
 
 
 def guess(sentences, source, target):
-    """Pre: target is a language name. Any other source is auto-detected.
-    Post: (source, draft), or None if no word is known.
+    """Pre: at least one sentence and a supported target. A source that is not
+    a language name (auto-detect) means every language is tried.
+    Post: (source, draft) with a non-empty draft, or None if no word is known.
     """
+    assert sentences and target in LANGUAGES, "precondition of guess"
     sources = [source]
     if source not in LANGUAGES:
         sources = [name for name in LANGUAGES if name != target]
-    best_score, best = 0, None
-    for name in sources:
-        drafts = [draft_sentence(sentence, name, target) for sentence in sentences]
-        score = sum(share for share, _ in drafts) / len(drafts)
-        if score > best_score:
-            joiner = "" if target in NO_SPACES else " "
-            best_score, best = score, (name, joiner.join(d for _, d in drafts))
-    return best
+    drafts = {name: draft_text(sentences, name, target) for name in sources}
+    best = max(drafts, key=lambda name: drafts[name][0])
+    share, draft = drafts[best]
+    return (best, draft) if share else None

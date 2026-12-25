@@ -1,4 +1,5 @@
 import asyncio
+import sys
 from types import SimpleNamespace
 
 import pytest
@@ -234,3 +235,56 @@ def test_no_draft_once_the_model_is_loaded(fake):
 )
 def test_no_draft_when_it_is_not_needed(fake, text, source):
     assert quick_draft(text, source, "Urdu") is None
+
+
+@pytest.mark.parametrize("length, offered", [(49, True), (50, True), (51, False)])
+def test_draft_limit_boundary(fake, length, offered):
+    text = "my friend " + "z" * (length - len("my friend "))
+    assert (quick_draft(text, "English", "Urdu") is not None) == offered
+
+
+@pytest.mark.parametrize(
+    "text, source, target",
+    [
+        ("my friend", "Polish", "Urdu"),
+        ("my friend", "English", "Polish"),
+        ("123", "English", "Urdu"),
+        (None, "English", "Urdu"),
+    ],
+)
+def test_draft_rejects_bad_input(fake, text, source, target):
+    with pytest.raises(TranslationError):
+        quick_draft(text, source, target)
+
+
+def test_a_failed_load_is_not_ready_and_can_be_retried(monkeypatch):
+    async def broken(task, model_id):
+        raise OSError("offline")
+
+    async def run():
+        with pytest.raises(OSError):
+            await models.get_model("translation", "m")
+        return models.is_ready(["m"]), dict(models._loading)
+
+    monkeypatch.setattr(models, "load_model", broken)
+    monkeypatch.setattr(models, "_loading", {})
+    assert asyncio.run(run()) == (False, {})
+
+
+def test_loading_clears_only_its_own_progress(monkeypatch):
+    async def pipeline(task, model_id, options):
+        return f"{task} {model_id} {options['dtype']}"
+
+    async def import_transformers_js(version):
+        return SimpleNamespace(pipeline=pipeline)
+
+    ffi = SimpleNamespace(create_proxy=lambda function: function)
+    library = SimpleNamespace(import_transformers_js=import_transformers_js)
+    monkeypatch.setitem(sys.modules, "pyodide", SimpleNamespace(ffi=ffi))
+    monkeypatch.setitem(sys.modules, "pyodide.ffi", ffi)
+    monkeypatch.setitem(sys.modules, "transformers_js_py", library)
+    downloads = {("m", "a.onnx"): (1, 2), ("other", "b.onnx"): (1, 4)}
+    monkeypatch.setattr(models, "_downloads", downloads)
+
+    assert asyncio.run(models.load_model("translation", "m")) == "translation m q8"
+    assert list(downloads) == [("other", "b.onnx")]

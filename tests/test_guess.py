@@ -1,4 +1,7 @@
+import pytest
+
 from scd.guess import MEMORY, guess
+from scd.phrasebook import lookup
 from scd.rules import LANGUAGES
 
 
@@ -41,8 +44,28 @@ def test_question_keeps_a_question_mark():
     assert draft("where teacher?").endswith("؟")
 
 
-def test_saved_model_answer_is_used_first():
-    english = next(iter(MEMORY["English"]["memory"]))
-    row = MEMORY["English"]["memory"][english]
+def test_saved_model_answer_is_used_when_the_phrasebook_has_none():
+    rows = MEMORY["English"]["memory"].values()
+    row = next(r for r in rows if not lookup(r["English"][0], "English", "German"))
     assert draft(row["English"][0], target="German") == row["German"][0]
     assert set(row) == set(LANGUAGES)
+
+
+def test_a_checked_sentence_wins_over_the_saved_model_answer():
+    found = guess(["I eat rice.", "the manager came"], "English", "Urdu")
+    assert found[1].startswith("میں چاول کھاتا ہوں۔")
+
+
+def test_nothing_to_show_gives_no_draft():
+    assert draft("is", target="Russian") is None
+
+
+def test_punctuation_alone_gets_no_full_stop():
+    found = guess(["!!!", "my friend"], "English", "Urdu")
+    assert found[1] == "!!! میرا دوست۔"
+
+
+@pytest.mark.parametrize("sentences, target", [([], "Urdu"), (["hi"], "Polish")])
+def test_guess_preconditions(sentences, target):
+    with pytest.raises(AssertionError):
+        guess(sentences, "English", target)

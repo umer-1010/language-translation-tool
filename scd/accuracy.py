@@ -12,7 +12,7 @@ NAMES = {
     for spelling in row["English"]
 }
 
-QUESTION_WORDS = ("What ", "Where ", "Who ", "How ", "Why ", "Is ", "Are ", "Do ", "Can ")
+QUESTION_WORDS = tuple("What Where Who How Why Is Are Do Can".split())
 NAME = "|".join(sorted(NAMES, key=len, reverse=True))
 NAME_RUN = re.compile(rf"\b(?:{NAME})\b(?: (?:{NAME})\b)*", re.IGNORECASE)
 
@@ -24,7 +24,7 @@ def tidy(sentence):
     sentence = re.sub(r"\bi\b", "I", sentence)
     sentence = sentence[:1].upper() + sentence[1:]
     if sentence[-1:].isalnum():
-        sentence += "?" if sentence.startswith(QUESTION_WORDS) else "."
+        sentence += "?" if sentence.split()[0] in QUESTION_WORDS else "."
     return sentence
 
 

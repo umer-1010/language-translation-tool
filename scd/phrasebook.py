@@ -28,6 +28,11 @@ def normalise(text):
     return text
 
 
+def join(words, language):
+    """Post: one text, with no spaces between words in Chinese and Japanese."""
+    return ("" if language in NO_SPACES else " ").join(words)
+
+
 def load(path=DATA):
     """Post: returns (section, {language: spellings}) for every data row."""
     rows, section = [], ""
@@ -124,8 +129,7 @@ def translate_all(sentences, sources, target):
     for source in sources:
         results = [lookup(sentence, source, target) for sentence in sentences]
         if all(results):
-            joiner = "" if target in NO_SPACES else " "
-            return source, joiner.join(results)
+            return source, join(results, target)
     return None
 
 
